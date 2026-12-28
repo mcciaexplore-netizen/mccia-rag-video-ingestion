@@ -1074,3 +1074,10 @@ button.drow:hover, .drow.file:hover { background: var(--surface2); }
 .av-bar { height: 7px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; } .av-bar span { display: block; height: 100%; background: var(--blue); transition: width .5s; }
 .av-meta { font-size: 12.5px; color: var(--muted); }
 .av-btns { display: flex; gap: 8px; flex-wrap: wrap; } .av-btns .small { margin: 0; }
+
+/* ---- structured (Markdown) answers: numbered steps and bold lead share the bullet spacing ---- */
+.msg.bot .mtext ol { margin: 0 0 10px; padding-left: 22px; list-style: decimal; }
+.msg.bot .mtext ol li { margin: 0 0 6px; padding-left: 4px; line-height: 1.55; }
+.msg.bot .mtext ol li::marker { color: var(--blue); font-weight: 600; }
+.msg.bot .mtext.md strong { color: #fff; font-weight: 600; }
+.msg.bot .mtext.md .h { margin: 14px 0 6px; }

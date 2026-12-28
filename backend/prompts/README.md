@@ -17,3 +17,7 @@ How it works
 - If the sheet is missing or empty, the built-in prompt in `llm.py` is used.
 - Besides the sheet, the code removes markdown symbols (`**`, `__`, `#` headings, backticks) from every answer.
 - Update the change log at the bottom of the sheet when you change it.
+
+Structured answers (see `docs/modules/Core_Structured_Answers.md`)
+- For normal answers the app appends a constant contract (`structured.py`) to this sheet and asks the model for JSON fields in a fixed order. The contract says it replaces the plain-text format rules of section 8 for those answers.
+- Those answers are rendered as Markdown. The list-everything route, the tool agent and any fallback still use the plain-text rules in this sheet.

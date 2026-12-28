@@ -34,7 +34,7 @@ def _message(r):
     m = {"id": r["id"], "role": r["role"], "content": r["content"], "at": r["at_ms"]}
     if r.get("sources_json"):
         m["sources"] = _load(r["sources_json"])
-    for k_db, k_ui in (("filtered_by", "filteredBy"), ("whole_video", "wholeVideo"), ("retrieval", "retrieval"), ("error", "error")):
+    for k_db, k_ui in (("filtered_by", "filteredBy"), ("whole_video", "wholeVideo"), ("retrieval", "retrieval"), ("error", "error"), ("format", "format")):
         if meta.get(k_db) is not None:
             m[k_ui] = meta[k_db]
     return m
