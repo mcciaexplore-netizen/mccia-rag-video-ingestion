@@ -85,7 +85,7 @@ def settings():
     }
 
 
-def build_messages(question, chunks, history=None, overview=None, sections=None, episodic=None):
+def build_messages(question, chunks, history=None, overview=None, sections=None, episodic=None, excerpts=None, system_extra=""):
     """chunks: [{start, end, text}] (start/end already formatted as HH:MM:SS).
     history: earlier chat messages (summary + recent turns) from memory.py, placed before the new question.
     The fixed system prompt stays first so a server with prefix caching can reuse it."""
@@ -93,7 +93,7 @@ def build_messages(question, chunks, history=None, overview=None, sections=None,
     def one(c):
         t = c["text"] if c.get("lines") else f"[{c['start']} - {c['end']}] {c['text']}"
         return f"(Video: {c['video_title']})\n{t}" if c.get("video_title") else t  # the whole library is searched: say which video this is from
-    excerpts = "\n\n".join(one(c) for c in chunks)
+    excerpts = excerpts if excerpts is not None else "\n\n".join(one(c) for c in chunks)  # structured answers pass their own anchor-tagged text
     context = ""
     if overview:  # made once for the whole video (summarize.py)
         context += f"Overview of the whole video:\n{overview}\n\n"
@@ -104,10 +104,10 @@ def build_messages(question, chunks, history=None, overview=None, sections=None,
     else:
         context_tail = ""
     user = f"{context}Transcript excerpts:\n\n{excerpts}\n\n{context_tail}Question: {question}"
-    return [{"role": "system", "content": system_prompt()}, *(history or []), {"role": "user", "content": user}]
+    return [{"role": "system", "content": system_prompt() + system_extra}, *(history or []), {"role": "user", "content": user}]
 
 
-def _chat(messages, max_tokens=1500, temperature=0.2, timeout=60, reasoning_effort=None, tools=None):
+def _chat(messages, max_tokens=1500, temperature=0.2, timeout=60, reasoning_effort=None, tools=None, response_format=None):
     """max_tokens: reasoning models spend part of it on thinking, so leave room.
     reasoning_effort: 'low' | 'medium' | 'high' to make a gpt-oss model think less (faster, fewer tokens);
     only sent to gpt-oss models, ignored for others."""
@@ -127,6 +127,8 @@ def _chat(messages, max_tokens=1500, temperature=0.2, timeout=60, reasoning_effo
             payload["reasoning_effort"] = reasoning_effort
         if tools:
             payload["tools"] = tools  # the model may answer with tool_calls instead of text
+        if response_format:
+            payload["response_format"] = response_format  # structured answers (structured.py): a strict JSON schema
         req = urllib.request.Request(cfg["base_url"] + "/chat/completions", data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
         attempts = 2 if mi < len(models) - 1 else 3  # fewer waits on a model that has a fallback behind it
         data, last = None, None
@@ -220,11 +222,11 @@ def gateway_status():
                 "avg_seconds": round(_stats["total_s"] / done, 2) if done else None}
 
 
-def chat(messages, max_tokens=1500, temperature=0.2, timeout=60, reasoning_effort=None, tools=None):
+def chat(messages, max_tokens=1500, temperature=0.2, timeout=60, reasoning_effort=None, tools=None, response_format=None):
     """Same as before, but queued by the gateway. Returns (text, model_used).
     With tools=[...] it returns (message_dict, model_used) instead: message_dict has "content" and maybe "tool_calls"."""
     with _Slot():
-        return _chat(messages, max_tokens, temperature, timeout, reasoning_effort, tools)
+        return _chat(messages, max_tokens, temperature, timeout, reasoning_effort, tools, response_format)
 
 
 def chat_stream(messages, max_tokens=1500, temperature=0.2, timeout=60, reasoning_effort=None):

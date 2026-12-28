@@ -37,6 +37,7 @@ import auth
 import chats
 import context_manager
 import gdrive
+import structured
 import zmail
 import reportdoc
 import ytdl
@@ -876,8 +877,32 @@ def _ask_messages(c, use_chunks, use_sections):
                               overview=c["summ"] and c["summ"]["overview"], sections=use_sections, episodic=c["sess"].get("episodic"))
 
 
+def _source_name(c):
+    info = store.get_video(c["video_id"]) or {}
+    return os.path.basename(info.get("file_path") or "") or "this video"
+
+
+def _not_found(c, answer):
+    """The model said the video does not contain the answer (structured flag first, then the opening words)."""
+    turn = c.get("turn")
+    return bool(turn and turn.insufficient) or answer.lstrip("*_# ").lower().startswith("i could not find")
+
+
 def _ask_llm(c, use_chunks, use_sections):
     sheet = llm.read_sheet()[1]  # temperature and answer length for this kind of question (Instruction_prompt.md)
+    c["turn"] = None
+    if structured.enabled() and c["route"] != "enumerate":  # lead answer, ordered sections, verified citations (structured.py)
+        try:
+            tagged, refs = structured.tag_passages(use_chunks, c["video_id"], _source_name(c), c["sess"].get("episodic_items"), c["conv_id"] or "")
+
+            def build(extra):
+                return llm.build_messages(c["question"], use_chunks, memory.history_messages(c["sess"]),
+                                          overview=c["summ"] and c["summ"]["overview"], sections=use_sections, excerpts=tagged, system_extra=extra)
+            turn, used = structured.answer(build, refs, sheet["temperature_" + c["kind"]], sheet["max_tokens_" + c["kind"]])
+            c["turn"] = turn
+            return turn.markdown, used
+        except structured.StructuredFallback as e:  # anything wrong with the structured reply: the old plain-text answer instead
+            print("[structured] using the plain-text answer:", e, flush=True)
     text, used = llm.chat(_ask_messages(c, use_chunks, use_sections),
                           temperature=sheet["temperature_" + c["kind"]], max_tokens=sheet["max_tokens_" + c["kind"]])
     return llm.clean_answer(text), used
@@ -920,7 +945,7 @@ def _ask_finish(c, answer, model, chunks, escalated, tools=None, extra=None):
     """After the LLM: log, remember the turn, save the answer in the chat, build the reply."""
     route, scope, wanted = c["route"], c["scope"], c["wanted"]
     print(f"[ask] video={c['video_id']} route={route} window={scope and scope['why']} chunks={len(chunks)} escalated={escalated} "
-          f"found_by={[ch.get('found_by') for ch in chunks]} answered={'not-found' if answer.lower().startswith('i could not find') else 'yes'}", flush=True)
+          f"found_by={[ch.get('found_by') for ch in chunks]} answered={'not-found' if _not_found(c, answer) else 'yes'} structured={bool(c.get('turn'))}", flush=True)
     if not c["conv_id"]:  # a saved chat is remembered by the database; only anonymous calls still use the JSON memory
         memory.remember(c["session_id"], c["video_id"], c["question"], answer)
     sources = [{"start": ch["start"], "end": ch["end"], "start_sec": ch["start_sec"], "end_sec": ch.get("end_sec"),
@@ -928,8 +953,10 @@ def _ask_finish(c, answer, model, chunks, escalated, tools=None, extra=None):
                 "speakers": ch.get("speakers"), "turn_id": ch.get("turn_id"),
                 "score": round(ch["score"], 3), "text": ch["text"],
                 **({"video_id": ch["video_id"], "video_title": ch["video_title"]} if ch.get("video_id") else {})} for ch in chunks]
+    turn = c.get("turn")  # a structured answer: stored as Markdown, with the passages that were really cited
+    fmt_meta = {"format": "md", "cited_chunk_ids": turn.cited_chunk_ids, "cited_snippets": turn.cited_snippets} if turn else {}
     _live_report = bool(c.get("report") and c["conv_id"])  # the Report switch is on: the report follows the chat (started below, after the answer is saved)
-    saved = _save_answer(c["owner"], c["conv_id"], answer, sources=sources, meta={"filtered_by": sorted(wanted) or None, "whole_video": c["broad"],
+    saved = _save_answer(c["owner"], c["conv_id"], answer, sources=sources, meta={**fmt_meta, "filtered_by": sorted(wanted) or None, "whole_video": c["broad"],
                                                                                   "retrieval": {"route": route, "escalated": escalated, "chunks": len(chunks), **({"tools": tools} if tools else {}), **(extra or {})}})
     if _live_report:
         reportgen.update_async(c["owner"], c["conv_id"], c["session_id"], c["video_id"] if c["video_id"] != LIBRARY_ID else None)
@@ -937,7 +964,7 @@ def _ask_finish(c, answer, model, chunks, escalated, tools=None, extra=None):
                 searched_as=c["search_question"], filtered_by_speaker=sorted(wanted) or None,
                 answer=answer, model=model, sources=sources, whole_video=c["broad"], mode=c["kind"],
                 retrieval={"route": route, "window": scope, "escalated": escalated, "chunks": len(chunks), **({"tools": tools} if tools else {}), **(extra or {})},
-                message=saved, conversation_id=c["conv_id"])
+                message=saved, conversation_id=c["conv_id"], **({"format": "md"} if turn else {}))
 
 
 @app.post("/ask")
@@ -991,7 +1018,7 @@ def ask():
                 answer, model = _ask_llm(ctx, chunks, ctx["sections_text"])
         else:
             answer, model = _ask_llm(ctx, chunks, ctx["sections_text"])
-        if ctx["route"] not in ("enumerate", "library") and not ctx["use_agent"] and answer.lower().startswith("i could not find"):
+        if ctx["route"] not in ("enumerate", "library") and not ctx["use_agent"] and _not_found(ctx, answer):
             escalated = True  # do not give up on the first try: widen the search and give the model the overview of the whole video
             chunks, sections = _ask_widen(ctx)
             answer, model = _ask_llm(ctx, chunks, sections)
@@ -1048,27 +1075,32 @@ def ask_stream():
                 answer, model, used, extra = box["v"]
                 yield _sse("done", _ask_finish(ctx, answer, model, used, False, None, extra))
                 return
-            sheet = llm.read_sheet()[1]
-            gen = llm.chat_stream(_ask_messages(ctx, chunks, ctx["sections_text"]),
-                                  temperature=sheet["temperature_" + ctx["kind"]], max_tokens=sheet["max_tokens_" + ctx["kind"]])
-            text, held, quiet, model = "", True, False, None
-            while True:
-                try:
-                    piece = next(gen)
-                except StopIteration as stop:
-                    model = stop.value
-                    break
-                text += piece
-                if held:  # hold the first words back: "I could not find..." must not flash on screen before a retry
-                    if len(text.lstrip()) >= 17:
-                        held = False
-                        quiet = text.lstrip().lower().startswith("i could not find")
-                        if not quiet:
-                            yield _sse("token", {"text": text})
-                elif not quiet:
-                    yield _sse("token", {"text": piece})
-            answer = llm.clean_answer(text)
-            if answer.lower().startswith("i could not find") and ctx["route"] != "library":
+            if structured.enabled():  # a structured answer is JSON until it has been checked: it is sent in one piece, not word by word
+                answer, model = _ask_llm(ctx, chunks, ctx["sections_text"])
+                if not _not_found(ctx, answer) or ctx["route"] == "library":
+                    yield _sse("token", {"text": answer})
+            else:
+                sheet = llm.read_sheet()[1]
+                gen = llm.chat_stream(_ask_messages(ctx, chunks, ctx["sections_text"]),
+                                      temperature=sheet["temperature_" + ctx["kind"]], max_tokens=sheet["max_tokens_" + ctx["kind"]])
+                text, held, quiet, model = "", True, False, None
+                while True:
+                    try:
+                        piece = next(gen)
+                    except StopIteration as stop:
+                        model = stop.value
+                        break
+                    text += piece
+                    if held:  # hold the first words back: "I could not find..." must not flash on screen before a retry
+                        if len(text.lstrip()) >= 17:
+                            held = False
+                            quiet = text.lstrip().lower().startswith("i could not find")
+                            if not quiet:
+                                yield _sse("token", {"text": text})
+                    elif not quiet:
+                        yield _sse("token", {"text": piece})
+                answer = llm.clean_answer(text)
+            if _not_found(ctx, answer) and ctx["route"] != "library":
                 escalated = True
                 yield _sse("status", {"text": "Searching wider..."})
                 chunks, sections = _ask_widen(ctx)

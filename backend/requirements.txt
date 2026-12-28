@@ -9,3 +9,4 @@ faiss-cpu
 psycopg[binary]
 mcp>=2
 noisereduce>=3.0
+pydantic>=2

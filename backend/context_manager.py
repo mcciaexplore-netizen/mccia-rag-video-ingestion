@@ -187,23 +187,29 @@ def recall(owner, thread_id, query, upto_seq, limit=None):
     return [{"seq": int(r["seq"]), "content": r["content"]} for r in rows]
 
 
-def episodic_text(snippets, budget=None):
-    """The recalled turns as one block for the END of the prompt. When it is too long the oldest snippet goes first."""
+def fit_episodic(snippets, budget=None):
+    """The recalled turns that fit the budget, in chat order. When there are too many the oldest snippet goes first."""
     budget = budget or EPISODIC_CHARS
-    items = [s["content"].strip() for s in sorted(snippets, key=lambda s: s["seq"])]
-    items = [i[:700] for i in items]
-    while items and sum(len(i) + 4 for i in items) > budget:
+    items = [{"seq": s["seq"], "content": s["content"].strip()[:700]} for s in sorted(snippets, key=lambda s: s["seq"])]
+    while items and sum(len(i["content"]) + 4 for i in items) > budget:
         items.pop(0)
-    return "\n".join("- " + i.replace("\n", " ") for i in items)
+    return items
+
+
+def episodic_text(snippets, budget=None):
+    """The recalled turns as one block for the END of the prompt (plain-text route)."""
+    return "\n".join("- " + i["content"].replace("\n", " ") for i in fit_episodic(snippets, budget))
 
 
 def attach_recall(sess, owner, thread_id, query):
     """Put the recalled old turns into the session view (sess["episodic"]); does nothing until something has been folded."""
     try:
-        sess["episodic"] = episodic_text(recall(owner, thread_id, query, sess.get("watermark", 0)))
+        found = recall(owner, thread_id, query, sess.get("watermark", 0))
+        sess["episodic"] = episodic_text(found)
+        sess["episodic_items"] = fit_episodic(found)  # the same turns with their message numbers, for anchor tags (structured.py)
     except Exception as e:  # noqa: BLE001 - recall is a bonus; the answer must still be made
         print("[context] recall skipped:", e, flush=True)
-        sess["episodic"] = ""
+        sess["episodic"], sess["episodic_items"] = "", []
     return sess
 
 

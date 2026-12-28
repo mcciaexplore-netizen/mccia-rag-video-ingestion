@@ -4,17 +4,23 @@ import SectionPlayer, { primeAudio } from './SectionPlayer';
 
 const clock = (t) => (t ? new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '');
 
-// Plain-text answer -> blocks: "Title:" lines become headings, "- " lines become bullets.
-const parse = (text) => {
+// Answer text -> blocks. Plain text (older answers): "Title:" lines become headings, "- " lines become bullets.
+// Markdown (structured answers, message.format === 'md'): "### Title", "* item", "1. item" and **bold**.
+const parse = (text, md = false) => {
   const blocks = [];
   for (const raw of String(text || '').split('\n')) {
     const line = raw.trim();
     if (!line) continue;
     const last = blocks[blocks.length - 1];
-    if (/^[-\u2022]\s+/.test(line)) {
-      const item = line.replace(/^[-\u2022]\s+/, '');
-      if (last && last.type === 'list') last.items.push(item); else blocks.push({ type: 'list', items: [item] });
-    } else if (line.endsWith(':') && line.length <= 90) {
+    if (md && /^#{1,6}\s+/.test(line)) {
+      blocks.push({ type: 'title', text: line.replace(/^#{1,6}\s+/, '') });
+    } else if (md && /^\d+[.)]\s+/.test(line)) {
+      const item = line.replace(/^\d+[.)]\s+/, '');
+      if (last && last.type === 'list' && last.ordered) last.items.push(item); else blocks.push({ type: 'list', ordered: true, items: [item] });
+    } else if (/^[-*\u2022]\s+/.test(line) && (md || !line.startsWith('*'))) {
+      const item = line.replace(/^[-*\u2022]\s+/, '');
+      if (last && last.type === 'list' && !last.ordered) last.items.push(item); else blocks.push({ type: 'list', items: [item] });
+    } else if (!md && line.endsWith(':') && line.length <= 90) {
       blocks.push({ type: 'title', text: line.slice(0, -1) });
     } else {
       blocks.push({ type: 'p', text: line });
@@ -25,9 +31,9 @@ const parse = (text) => {
 
 // A long answer is cut into several bubbles, like paragraphs of a conversation:
 // every heading starts a new bubble, and a very long run of paragraphs is cut into pieces of three.
-const toBubbles = (text) => {
+const toBubbles = (text, md = false) => {
   const groups = [];
-  for (const b of parse(text)) {
+  for (const b of parse(text, md)) {
     if (b.type === 'title' || groups.length === 0) groups.push([b]); else groups[groups.length - 1].push(b);
   }
   const out = [];
@@ -46,14 +52,19 @@ const lead = (it) => {
   return m ? <><strong className="lead">{m[1]}</strong>{m[2] ? <span className="sep">: </span> : null}{m[2]}</> : it;
 };
 
-const Blocks = ({ blocks }) => (
-  <div className="mtext">
+// **bold** -> <strong>; everything else stays plain text (never HTML), so an answer can not inject markup
+const inline = (t) => String(t).split(/(\*\*[^*]+\*\*)/g).map((p, i) => (/^\*\*[^*]+\*\*$/.test(p) ? <strong key={i}>{p.slice(2, -2)}</strong> : p));
+
+const Blocks = ({ blocks, md }) => (
+  <div className={'mtext' + (md ? ' md' : '')}>
     {blocks.map((b, i) => b.type === 'title' ? (
       <div key={i} className="h">{b.text}</div>
     ) : b.type === 'list' ? (
-      <ul key={i}>{b.items.map((it, j) => <li key={j}>{lead(it)}</li>)}</ul>
+      b.ordered
+        ? <ol key={i}>{b.items.map((it, j) => <li key={j}>{inline(it)}</li>)}</ol>
+        : <ul key={i}>{b.items.map((it, j) => <li key={j}>{md ? inline(it) : lead(it)}</li>)}</ul>
     ) : (
-      <p key={i}>{b.text}</p>
+      <p key={i}>{md ? inline(b.text) : b.text}</p>
     ))}
   </div>
 );
@@ -96,12 +107,12 @@ const Chips = ({ spans, onOpen }) => (
   </button>
 );
 
-const BotBubble = ({ blocks, first, lastOne, message, spans, videoId }) => {
+const BotBubble = ({ blocks, first, lastOne, message, spans, videoId, md }) => {
   const [open, setOpen] = useState(false);
   return (
     <div className={'bubble' + (first ? ' first' : '') + (lastOne ? ' last' : '')}>
       {first && <div className="who">MCCIA Assistant</div>}
-      <Blocks blocks={blocks} />
+      <Blocks blocks={blocks} md={md} />
       {lastOne && message.wholeVideo && <div className="meta">Based on the overview of the whole video.</div>}
       {lastOne && message.retrieval && message.retrieval.tools && message.retrieval.tools.length > 0 && (
         <div className="meta">Looked deeper with: {[...new Set(message.retrieval.tools.map((t) => t.tool.replace(/_/g, ' ')))].join(', ')}.</div>
@@ -138,7 +149,8 @@ const ChatBubble = ({ message, videoId }) => {
   }
 
   const sources = message.sources || [];
-  const bubbles = toBubbles(message.content);
+  const md = message.format === 'md';
+  const bubbles = toBubbles(message.content, md);
   const pool = [...sections, ...sources];
   return (
     <div className="msg bot">
@@ -148,7 +160,7 @@ const ChatBubble = ({ message, videoId }) => {
           const lastOne = i === bubbles.length - 1;
           let spans = pool.length ? matchesFor(blocks, pool) : [];
           if (!spans.length && lastOne && sources.length) spans = [...sources].sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 3).map(spanOf).sort((a, b) => (a.start_sec || 0) - (b.start_sec || 0));  // a short answer: its found passages
-          return <BotBubble key={i} blocks={blocks} first={i === 0} lastOne={lastOne} message={message} spans={spans} videoId={videoId} />;
+          return <BotBubble key={i} blocks={blocks} first={i === 0} lastOne={lastOne} message={message} spans={spans} videoId={videoId} md={md} />;
         })}
       </div>
     </div>

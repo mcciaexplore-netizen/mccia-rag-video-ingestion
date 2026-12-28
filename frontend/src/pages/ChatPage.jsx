@@ -461,7 +461,7 @@ const ChatPage = () => {
           onStatus: (t) => { setPhase((p) => ({ ...p, [cid]: t })); setLive((l) => { const r = { ...l }; delete r[cid]; return r; }); }, // a wider search restarts the answer
         });
       newSid = d.session_id;
-      reply = { role: 'bot', at: Date.now(), content: d.answer, sources: d.sources, filteredBy: d.filtered_by_speaker, wholeVideo: d.whole_video, retrieval: d.retrieval };
+      reply = { role: 'bot', at: Date.now(), content: d.answer, sources: d.sources, filteredBy: d.filtered_by_speaker, wholeVideo: d.whole_video, retrieval: d.retrieval, format: d.format };
     } catch (err) {
       reply = { role: 'bot', at: Date.now(), content: 'Error: ' + err.message };
     }
