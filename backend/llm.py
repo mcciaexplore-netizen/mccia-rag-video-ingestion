@@ -85,7 +85,7 @@ def settings():
     }
 
 
-def build_messages(question, chunks, history=None, overview=None, sections=None):
+def build_messages(question, chunks, history=None, overview=None, sections=None, episodic=None):
     """chunks: [{start, end, text}] (start/end already formatted as HH:MM:SS).
     history: earlier chat messages (summary + recent turns) from memory.py, placed before the new question.
     The fixed system prompt stays first so a server with prefix caching can reuse it."""
@@ -99,7 +99,11 @@ def build_messages(question, chunks, history=None, overview=None, sections=None)
         context += f"Overview of the whole video:\n{overview}\n\n"
     if sections:  # for questions about the video as a whole
         context += f"Summaries of the relevant parts of the video, in order:\n{sections}\n\n"
-    user = f"{context}Transcript excerpts:\n\n{excerpts}\n\nQuestion: {question}"
+    if episodic:  # exact wording from older turns of this chat (context_manager.recall): dynamic, so it goes last, right before the question
+        context_tail = f"Earlier in this conversation (exact wording from older turns):\n{episodic}\n\n"
+    else:
+        context_tail = ""
+    user = f"{context}Transcript excerpts:\n\n{excerpts}\n\n{context_tail}Question: {question}"
     return [{"role": "system", "content": system_prompt()}, *(history or []), {"role": "user", "content": user}]
 
 

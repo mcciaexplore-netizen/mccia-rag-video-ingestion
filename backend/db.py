@@ -134,6 +134,52 @@ _INDEXES = [
 ]
 
 
+def _migrate(c):
+    """Additive changes for the context memory (context_manager.py). Safe to run again; nothing is dropped or rewritten.
+      conversations.pinned_summary    the running summary of the OLD part of a chat
+      conversations.summary_upto_seq  messages with seq <= this are folded into the summary; the rest is the "active tail"
+      full-text search on messages    SQLite: an FTS5 table kept in step by triggers; Postgres: a GIN index on to_tsvector
+      messages are append-only        a trigger refuses any edit of content, sources or role"""
+    try:
+        if is_pg():
+            for stmt in ("ALTER TABLE conversations ADD COLUMN IF NOT EXISTS pinned_summary TEXT NOT NULL DEFAULT ''",
+                         "ALTER TABLE conversations ADD COLUMN IF NOT EXISTS summary_upto_seq BIGINT NOT NULL DEFAULT 0",
+                         "CREATE INDEX IF NOT EXISTS idx_msg_fts ON messages USING GIN (to_tsvector('simple', content))",
+                         "CREATE OR REPLACE FUNCTION mccia_messages_immutable() RETURNS trigger AS $$ BEGIN "
+                         "RAISE EXCEPTION 'messages are append-only'; END; $$ LANGUAGE plpgsql"):
+                c.execute(stmt)
+            if not c.execute("SELECT 1 FROM pg_trigger WHERE tgname = 'msg_immutable'").fetchall():
+                c.execute("CREATE TRIGGER msg_immutable BEFORE UPDATE OF content, sources_json, role ON messages "
+                          "FOR EACH ROW EXECUTE FUNCTION mccia_messages_immutable()")
+        else:
+            have = {r[1] for r in c.execute("PRAGMA table_info(conversations)").fetchall()}
+            if "pinned_summary" not in have:
+                c.execute("ALTER TABLE conversations ADD COLUMN pinned_summary TEXT NOT NULL DEFAULT ''")
+            if "summary_upto_seq" not in have:
+                c.execute("ALTER TABLE conversations ADD COLUMN summary_upto_seq INTEGER NOT NULL DEFAULT 0")
+            c.execute("CREATE TRIGGER IF NOT EXISTS msg_immutable BEFORE UPDATE OF content, sources_json, role ON messages "
+                      "BEGIN SELECT RAISE(ABORT, 'messages are append-only'); END")
+            new = not c.execute("SELECT 1 FROM sqlite_master WHERE name = 'messages_fts'").fetchall()
+            try:
+                c.execute("CREATE VIRTUAL TABLE IF NOT EXISTS messages_fts USING fts5(content, conversation_id UNINDEXED, seq UNINDEXED)")
+                c.execute("CREATE TRIGGER IF NOT EXISTS msg_fts_ai AFTER INSERT ON messages BEGIN "
+                          "INSERT INTO messages_fts (content, conversation_id, seq) VALUES (new.content, new.conversation_id, new.seq); END")
+                c.execute("CREATE TRIGGER IF NOT EXISTS msg_fts_ad AFTER DELETE ON messages BEGIN "
+                          "DELETE FROM messages_fts WHERE CAST(seq AS INTEGER) = old.seq; END")
+                if new:  # first time: index the messages that already exist
+                    c.execute("INSERT INTO messages_fts (content, conversation_id, seq) SELECT content, conversation_id, seq FROM messages")
+            except sqlite3.OperationalError:  # this SQLite has no FTS5: recall falls back to a plain LIKE search
+                pass
+        c.commit()
+    except Exception as e:  # noqa: BLE001 - the app must still start; the memory then works without the new features
+        try:
+            c.rollback()
+        except Exception:  # noqa: BLE001
+            pass
+        print("[db] context-memory migration skipped:", e, flush=True)
+
+
+
 def init():
     """Create the tables if they are not there yet (safe to call many times)."""
     key = url() or sqlite_path()
@@ -147,6 +193,7 @@ def init():
             for stmt in (_SCHEMA_PG if is_pg() else _SCHEMA_SQLITE) + _INDEXES:
                 c.execute(stmt)
             c.commit()
+            _migrate(c)
         finally:
             c.close()
         _ready[key] = True

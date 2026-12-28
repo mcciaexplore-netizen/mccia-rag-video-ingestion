@@ -35,6 +35,7 @@ import retrieval
 import agent
 import auth
 import chats
+import context_manager
 import gdrive
 import zmail
 import reportdoc
@@ -549,7 +550,9 @@ def _save_answer(owner, conv_id, text, sources=None, meta=None):
     if t is not None:
         t.join(15)  # the question first, then its answer
     try:
-        return chats.add_message(owner, conv_id, "bot", text, sources=sources, meta=meta)
+        saved = chats.add_message(owner, conv_id, "bot", text, sources=sources, meta=meta)
+        context_manager.compact_in_background(owner, conv_id)  # fold the oldest batch into the summary when the chat got long
+        return saved
     except Exception as e:  # the answer must still reach the user even if saving fails
         print("[chats] could not save the answer:", e, flush=True)
         return None
@@ -612,6 +615,26 @@ def conversations_import():
         return err
     d = request.get_json(silent=True) or {}
     return jsonify(imported=chats.import_many(o, d.get("conversations")))
+
+
+@app.get("/api/conversations/resolve")
+def conversation_resolve():
+    """Go back to an earlier chat without changing the order of the list. ?id=<conversation id> or ?offset=9 (0 = newest, 9 = the 10th most recent).
+    Returns the conversation (with its messages) and the memory state: summary, the watermark and how many messages are still replayed."""
+    owner, err = _need_owner()
+    if err:
+        return err
+    try:
+        offset = request.args.get("offset")
+        th = context_manager.resolve_thread(owner, request.args.get("id") or None, int(offset) if offset not in (None, "") else None)
+        state = context_manager.rehydrate_thread_state(owner, th.thread_id)
+    except context_manager.ThreadNotFound as e:
+        return jsonify(error=str(e)), 404
+    except ValueError as e:
+        return jsonify(error=str(e)), 400
+    return jsonify(conversation=chats.get(owner, th.thread_id), memory={
+        "summary": th.pinned_summary, "summary_upto_seq": th.summary_upto_seq, "active_messages": len(state.tail),
+        "cited_passages": [{"key": p["key"], "from_index": p["from_store"]} for p in state.cited_chunks]})
 
 
 @app.get("/api/conversations/<conv_id>")
@@ -771,13 +794,18 @@ def _ask_prepare(data):
         t = threading.Thread(target=_save_question, args=(owner, conv_id, question), daemon=True)
         _PENDING_Q[(owner, conv_id)] = t
         t.start()
-    sess = memory.get(session_id, video_id)  # earlier turns of this chat (empty for a new chat)
+    if conv_id:  # a saved chat: its memory lives in the database (context_manager.py), the same rows the sidebar shows
+        sess = context_manager.session_view(owner, conv_id, video_id)
+    else:
+        sess = memory.get(session_id, video_id)  # earlier turns of this chat (empty for a new chat)
 
     try:
         top_k = max(1, min(int(data.get("top_k") or 5), 10))
     except (TypeError, ValueError):
         return jsonify(error="top_k must be a whole number from 1 to 10"), 400
     search_question = memory.rewrite_question(sess, question)  # follow-up -> stand-alone question
+    if conv_id:  # exact wording from turns that were already folded into the summary (only when something was folded)
+        context_manager.attach_recall(sess, owner, conv_id, search_question + " " + question)
     if library:
         chunks = _library_search(videos, search_question, top_k)
         for c in chunks:
@@ -845,7 +873,7 @@ def _ask_listing(c, progress=None):
 
 def _ask_messages(c, use_chunks, use_sections):
     return llm.build_messages(c["question"], use_chunks, memory.history_messages(c["sess"]),
-                              overview=c["summ"] and c["summ"]["overview"], sections=use_sections)
+                              overview=c["summ"] and c["summ"]["overview"], sections=use_sections, episodic=c["sess"].get("episodic"))
 
 
 def _ask_llm(c, use_chunks, use_sections):
@@ -893,7 +921,8 @@ def _ask_finish(c, answer, model, chunks, escalated, tools=None, extra=None):
     route, scope, wanted = c["route"], c["scope"], c["wanted"]
     print(f"[ask] video={c['video_id']} route={route} window={scope and scope['why']} chunks={len(chunks)} escalated={escalated} "
           f"found_by={[ch.get('found_by') for ch in chunks]} answered={'not-found' if answer.lower().startswith('i could not find') else 'yes'}", flush=True)
-    memory.remember(c["session_id"], c["video_id"], c["question"], answer)
+    if not c["conv_id"]:  # a saved chat is remembered by the database; only anonymous calls still use the JSON memory
+        memory.remember(c["session_id"], c["video_id"], c["question"], answer)
     sources = [{"start": ch["start"], "end": ch["end"], "start_sec": ch["start_sec"], "end_sec": ch.get("end_sec"),
                 "speaker_name": ch.get("speaker_name"), "speaker_role": ch.get("speaker_role"),
                 "speakers": ch.get("speakers"), "turn_id": ch.get("turn_id"),
