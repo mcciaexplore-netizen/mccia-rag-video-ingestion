@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1480" viewBox="0 0 1500 1480" font-family="Inter, Segoe UI, Arial, sans-serif">
+<defs><marker id="a_navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#003a69"/></marker><marker id="a_or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9822b"/></marker></defs>
+<rect width="1500" height="1480" fill="#ffffff"/>
+<text x="40" y="48" font-size="28" fill="#003a69" font-weight="700" text-anchor="start">MCCIA Video RAG - architecture (end to end: React app + Flask backend)</text>
+<text x="40" y="74" font-size="14" fill="#8a94a0" font-weight="400" text-anchor="start">English + Hindi/Marathi videos in; speaker-named, searchable text out; answered by an open model on Groq. No GPU needed. Index is built only after names are known. Every answer is written by the LLM following one Instruction sheet.</text>
+<text x="40" y="112" font-size="13" fill="#006bb6" font-weight="700" text-anchor="start">1  INGEST</text>
+<rect x="40" y="125" width="210" height="70" rx="10" fill="#eaf4fc" stroke="#006bb6" stroke-width="2"/>
+<text x="145.0" y="149" text-anchor="middle" font-size="14" font-weight="700" fill="#006bb6">User uploads a video</text>
+<text x="145.0" y="167" text-anchor="middle" font-size="12" fill="#1b2b3a">videos folder / pendrive</text>
+<text x="145.0" y="184" text-anchor="middle" font-size="12" fill="#1b2b3a">the original is read as it is</text>
+<rect x="290" y="125" width="210" height="70" rx="10" fill="#eaf4fc" stroke="#006bb6" stroke-width="2"/>
+<text x="395.0" y="149" text-anchor="middle" font-size="14" font-weight="700" fill="#006bb6">Register the video</text>
+<text x="395.0" y="167" text-anchor="middle" font-size="12" fill="#1b2b3a">POST /api/videos/select</text>
+<text x="395.0" y="184" text-anchor="middle" font-size="12" fill="#1b2b3a">fingerprint -&gt; video_id</text>
+<rect x="540" y="125" width="270" height="70" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="675.0" y="149" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855">Job queue + worker (jobs.db)</text>
+<text x="675.0" y="167" text-anchor="middle" font-size="12" fill="#1b2b3a">POST process -&gt; job_id; survives restart</text>
+<text x="675.0" y="184" text-anchor="middle" font-size="12" fill="#1b2b3a">skips finished steps, resumes, cancel/retry</text>
+<rect x="850" y="125" width="260" height="70" rx="10" fill="#e6f0f9" stroke="#003a69" stroke-width="2"/>
+<text x="980.0" y="149" text-anchor="middle" font-size="14" font-weight="700" fill="#003a69">Audio from the original</text>
+<text x="980.0" y="167" text-anchor="middle" font-size="12" fill="#1b2b3a">ffmpeg -&gt; audio_16k.wav</text>
+<text x="980.0" y="184" text-anchor="middle" font-size="12" fill="#1b2b3a">mono 16 kHz, about 6 s per hour</text>
+<rect x="1160" y="125" width="310" height="70" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="1315.0" y="149" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855">Frontend (React 19, Vite)</text>
+<text x="1315.0" y="167" text-anchor="middle" font-size="12" fill="#1b2b3a">connected: lane 6 below</text>
+<text x="1315.0" y="184" text-anchor="middle" font-size="12" fill="#1b2b3a">calls every endpoint through CORS</text>
+<path d="M250 160 H288" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M500 160 H538" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M810 160 H848" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M980 195 V228 H340 V288" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M1040 195 V240 H1350 V256" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<text x="40" y="246" font-size="13" fill="#006bb6" font-weight="700" text-anchor="start">2  SPEECH TO TEXT</text>
+<rect x="190" y="288" width="300" height="76" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="340.0" y="312" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855">Cut at silences + detect language</text>
+<text x="340.0" y="330" text-anchor="middle" font-size="12" fill="#1b2b3a">pieces of up to 20 s; tiny Whisper (local)</text>
+<text x="340.0" y="347" text-anchor="middle" font-size="12" fill="#1b2b3a">only listens: English or Indian?</text>
+<rect x="560" y="258" width="300" height="70" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="710.0" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855">English: Groq hosted Whisper</text>
+<text x="710.0" y="300" text-anchor="middle" font-size="12" fill="#1b2b3a">audio is sent to Groq; word times</text>
+<text x="710.0" y="317" text-anchor="middle" font-size="12" fill="#1b2b3a">local base.en if Groq fails (or ASR_ENGLISH=local)</text>
+<rect x="560" y="350" width="300" height="70" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="710.0" y="374" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855">Hindi / Marathi: IndicConformer</text>
+<text x="710.0" y="392" text-anchor="middle" font-size="12" fill="#1b2b3a">local, CPU, about 6x real time</text>
+<text x="710.0" y="409" text-anchor="middle" font-size="12" fill="#1b2b3a">Whisper small if it cannot load</text>
+<rect x="920" y="300" width="260" height="76" rx="10" fill="#e6f0f9" stroke="#003a69" stroke-width="2"/>
+<text x="1050.0" y="324" text-anchor="middle" font-size="14" font-weight="700" fill="#003a69">transcript.json</text>
+<text x="1050.0" y="342" text-anchor="middle" font-size="12" fill="#1b2b3a">segments + words + language</text>
+<text x="1050.0" y="359" text-anchor="middle" font-size="12" fill="#1b2b3a">(language.json: what went where)</text>
+<rect x="1230" y="258" width="240" height="70" rx="10" fill="#e6f0f9" stroke="#003a69" stroke-width="2"/>
+<text x="1350.0" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#003a69">Find the speakers</text>
+<text x="1350.0" y="300" text-anchor="middle" font-size="12" fill="#1b2b3a">sherpa-onnx, CPU, own process</text>
+<text x="1350.0" y="317" text-anchor="middle" font-size="12" fill="#1b2b3a">-&gt; speakers.json (Speaker 1, 2)</text>
+<path d="M490 316 H525 V293 H558" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M490 336 H525 V385 H558" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M860 293 H890 V326 H918" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M860 385 H890 V350 H918" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<text x="1362" y="350" font-size="11" fill="#8a94a0" font-weight="400" text-anchor="start" font-style="italic">in parallel with</text>
+<text x="1362" y="364" font-size="11" fill="#8a94a0" font-weight="400" text-anchor="start" font-style="italic">the transcription</text>
+<text x="40" y="448" font-size="13" fill="#006bb6" font-weight="700" text-anchor="start">3  WHO IS WHO</text>
+<rect x="560" y="466" width="910" height="92" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="1015.0" y="490" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855">Name each speaker (a name is used only if the text supports it)</text>
+<text x="1015.0" y="508" text-anchor="middle" font-size="12" fill="#1b2b3a">Groq lists the people who take part; the code checks the whole transcript: the speaker says it themself ("I'm X")</text>
+<text x="1015.0" y="525" text-anchor="middle" font-size="12" fill="#1b2b3a">or another speaker greets / thanks / welcomes them. Otherwise the speaker stays "Speaker 2 (host)" or "Speaker 1 (guest)".</text>
+<text x="1015.0" y="542" text-anchor="middle" font-size="12" fill="#1b2b3a">-&gt; speaker_names.json (host / guest from talk time and turn length)</text>
+<path d="M1050 376 V464" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M1350 328 V464" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<text x="40" y="612" font-size="13" fill="#006bb6" font-weight="700" text-anchor="start">4  INDEX</text>
+<rect x="330" y="630" width="330" height="76" rx="10" fill="#e6f0f9" stroke="#003a69" stroke-width="2"/>
+<text x="495.0" y="654" text-anchor="middle" font-size="14" font-weight="700" fill="#003a69">Turn-aware chunks</text>
+<text x="495.0" y="672" text-anchor="middle" font-size="12" fill="#1b2b3a">one speaker turn each; long turns overlap</text>
+<text x="495.0" y="689" text-anchor="middle" font-size="12" fill="#1b2b3a">[time - time] Name (Role): text</text>
+<rect x="760" y="630" width="330" height="76" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="925.0" y="654" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855">Embeddings (local)</text>
+<text x="925.0" y="672" text-anchor="middle" font-size="12" fill="#1b2b3a">English: bge-small; Indian speech:</text>
+<text x="925.0" y="689" text-anchor="middle" font-size="12" fill="#1b2b3a">multilingual MiniLM (saved per video)</text>
+<rect x="1160" y="630" width="310" height="76" rx="10" fill="#e6f0f9" stroke="#003a69" stroke-width="2"/>
+<text x="1315.0" y="654" text-anchor="middle" font-size="14" font-weight="700" fill="#003a69">Vector store (FAISS)</text>
+<text x="1315.0" y="672" text-anchor="middle" font-size="12" fill="#1b2b3a">text + vector + speaker_name, role,</text>
+<text x="1315.0" y="689" text-anchor="middle" font-size="12" fill="#1b2b3a">start_sec, end_sec, turn_id</text>
+<path d="M1015 558 V592 H495 V628" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M660 668 H758" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M1090 668 H1158" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<rect x="40" y="630" width="260" height="76" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="170.0" y="654" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855">Overview of the whole video</text>
+<text x="170.0" y="672" text-anchor="middle" font-size="12" fill="#1b2b3a">last step of the job: summary of every</text>
+<text x="170.0" y="689" text-anchor="middle" font-size="12" fill="#1b2b3a">section + one overview (summary.json)</text>
+<path d="M328 668 H302" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<text x="40" y="752" font-size="13" fill="#006bb6" font-weight="700" text-anchor="start">5  ASK</text>
+<rect x="40" y="770" width="190" height="80" rx="10" fill="#eaf4fc" stroke="#006bb6" stroke-width="2"/>
+<text x="135.0" y="794" text-anchor="middle" font-size="14" font-weight="700" fill="#006bb6">User question</text>
+<text x="135.0" y="812" text-anchor="middle" font-size="12" fill="#1b2b3a">(+ session_id)</text>
+<rect x="290" y="770" width="190" height="80" rx="10" fill="#eaf4fc" stroke="#006bb6" stroke-width="2"/>
+<text x="385.0" y="794" text-anchor="middle" font-size="14" font-weight="700" fill="#006bb6">Chat memory</text>
+<text x="385.0" y="812" text-anchor="middle" font-size="12" fill="#1b2b3a">last 4 turns + summary</text>
+<text x="385.0" y="829" text-anchor="middle" font-size="12" fill="#1b2b3a">key = session_id</text>
+<rect x="540" y="770" width="190" height="80" rx="10" fill="#eaf4fc" stroke="#006bb6" stroke-width="2"/>
+<text x="635.0" y="794" text-anchor="middle" font-size="14" font-weight="700" fill="#006bb6">Groq rewrites</text>
+<text x="635.0" y="812" text-anchor="middle" font-size="12" fill="#1b2b3a">follow-up questions</text>
+<text x="635.0" y="829" text-anchor="middle" font-size="12" fill="#1b2b3a">into full questions</text>
+<rect x="790" y="770" width="190" height="80" rx="10" fill="#e6f0f9" stroke="#003a69" stroke-width="2"/>
+<text x="885.0" y="794" text-anchor="middle" font-size="14" font-weight="700" fill="#003a69">Search</text>
+<text x="885.0" y="812" text-anchor="middle" font-size="12" fill="#1b2b3a">FAISS; if a speaker is named,</text>
+<text x="885.0" y="829" text-anchor="middle" font-size="12" fill="#1b2b3a">only that person's chunks</text>
+<rect x="1040" y="770" width="190" height="80" rx="10" fill="#e6f0f9" stroke="#003a69" stroke-width="2"/>
+<text x="1135.0" y="794" text-anchor="middle" font-size="14" font-weight="700" fill="#003a69">Build the prompt</text>
+<text x="1135.0" y="812" text-anchor="middle" font-size="12" fill="#1b2b3a">sheet + overview + passages</text>
+<text x="1135.0" y="829" text-anchor="middle" font-size="12" fill="#1b2b3a">with name, role and time</text>
+<rect x="1290" y="770" width="190" height="80" rx="10" fill="#e6f0f9" stroke="#003a69" stroke-width="2"/>
+<text x="1385.0" y="794" text-anchor="middle" font-size="14" font-weight="700" fill="#003a69">Groq gpt-oss-20b</text>
+<text x="1385.0" y="812" text-anchor="middle" font-size="12" fill="#1b2b3a">answers by the sheet</text>
+<text x="1385.0" y="829" text-anchor="middle" font-size="12" fill="#1b2b3a">plain text + sources</text>
+<path d="M230 810 H288" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M480 810 H538" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M730 810 H788" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M980 810 H1038" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M1230 810 H1288" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<path d="M1315 706 V742 H885 V768" fill="none" stroke="#003a69" stroke-width="2.2" marker-end="url(#a_navy)"/>
+<text x="1000" y="735" font-size="12" fill="#8a94a0" font-weight="400" text-anchor="start" font-style="italic">chunks are searched by meaning</text>
+<rect x="40" y="880" width="720" height="84" rx="10" fill="#fdf1e3" stroke="#d9822b" stroke-width="2"/>
+<text x="400.0" y="904" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Type of question  (keyword rules)</text>
+<text x="400.0" y="922" text-anchor="middle" font-size="12" fill="#1b2b3a">ANALYSIS / SUMMARY: whole-video questions also get the overview + all section summaries; temperature 0.6, longer answer</text>
+<text x="400.0" y="939" text-anchor="middle" font-size="12" fill="#1b2b3a">FACT: only the matching passages; temperature 0.2, short answer</text>
+<rect x="790" y="880" width="680" height="84" rx="10" fill="#fdf1e3" stroke="#d9822b" stroke-width="2"/>
+<text x="1130.0" y="904" text-anchor="middle" font-size="14" font-weight="700" fill="#d9822b">Instruction_prompt.md  - the one sheet the LLM refers to</text>
+<text x="1130.0" y="922" text-anchor="middle" font-size="12" fill="#1b2b3a">sent as the system message on EVERY answer; read fresh each time (edit + save, no restart)</text>
+<text x="1130.0" y="939" text-anchor="middle" font-size="12" fill="#1b2b3a">points-first Perplexity style, plain text, who said it, not-found line; @ lines = temperature and length</text>
+<path d="M762 922 H788" fill="none" stroke="#d9822b" stroke-width="2.2" marker-end="url(#a_or)"/>
+<path d="M1135 878 V852" fill="none" stroke="#d9822b" stroke-width="2.2" marker-end="url(#a_or)"/>
+<path d="M1385 878 V852" fill="none" stroke="#d9822b" stroke-width="2.2" marker-end="url(#a_or)"/>
+<text x="1150" y="872" font-size="12" fill="#d9822b" font-weight="400" text-anchor="start" font-style="italic">refers to the sheet</text>
+<text x="40" y="1032" font-size="13" fill="#006bb6" font-weight="700" text-anchor="start">6  FRONTEND (React) - every screen calls the API above through CORS (allowed origin = the React site; set CORS_ORIGINS when hosted)</text>
+<rect x="40" y="1050" width="340" height="100" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="210.0" y="1074" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855">Header</text>
+<text x="210.0" y="1092" text-anchor="middle" font-size="12" fill="#1b2b3a">health light  |  Library: GET /api/videos + select</text>
+<text x="210.0" y="1109" text-anchor="middle" font-size="12" fill="#1b2b3a">Upload Video: POST /upload  (then process)</text>
+<text x="210.0" y="1126" text-anchor="middle" font-size="12" fill="#1b2b3a">Details button</text>
+<rect x="410" y="1050" width="340" height="100" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="580.0" y="1074" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855">Process panel</text>
+<text x="580.0" y="1092" text-anchor="middle" font-size="12" fill="#1b2b3a">POST process, GET status, GET job (every 3 s)</text>
+<text x="580.0" y="1109" text-anchor="middle" font-size="12" fill="#1b2b3a">6-step progress; Cancel / Retry / Resume / Rebuild</text>
+<text x="580.0" y="1126" text-anchor="middle" font-size="12" fill="#1b2b3a">speakers count + language</text>
+<rect x="780" y="1050" width="340" height="100" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="950.0" y="1074" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855">Chat</text>
+<text x="950.0" y="1092" text-anchor="middle" font-size="12" fill="#1b2b3a">POST /ask with session_id (saved per video)</text>
+<text x="950.0" y="1109" text-anchor="middle" font-size="12" fill="#1b2b3a">answer + sources (time, speaker, score)</text>
+<text x="950.0" y="1126" text-anchor="middle" font-size="12" fill="#1b2b3a">GET session on reload; New chat = DELETE session</text>
+<rect x="1150" y="1050" width="320" height="100" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="1310.0" y="1074" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855">Details panel</text>
+<text x="1310.0" y="1092" text-anchor="middle" font-size="12" fill="#1b2b3a">Transcript: GET transcript (3 views)</text>
+<text x="1310.0" y="1109" text-anchor="middle" font-size="12" fill="#1b2b3a">Speakers: GET / PUT speakers (edit names)</text>
+<text x="1310.0" y="1126" text-anchor="middle" font-size="12" fill="#1b2b3a">Jobs: list, cancel, retry + recent downloads</text>
+<text x="40" y="1182" font-size="12" fill="#8a94a0" font-weight="700" text-anchor="start">LEGEND</text>
+<rect x="40" y="1194" width="36" height="22" rx="10" fill="#e6f0f9" stroke="#003a69" stroke-width="2"/>
+<text x="58.0" y="1218" text-anchor="middle" font-size="14" font-weight="700" fill="#003a69"></text>
+<text x="86" y="1210" font-size="12" fill="#1b2b3a" font-weight="400" text-anchor="start">built and tested</text>
+<rect x="260" y="1194" width="36" height="22" rx="10" fill="#e8f6ee" stroke="#1fa855" stroke-width="2"/>
+<text x="278.0" y="1218" text-anchor="middle" font-size="14" font-weight="700" fill="#1fa855"></text>
+<text x="306" y="1210" font-size="12" fill="#1b2b3a" font-weight="400" text-anchor="start">new or changed in the latest round, tested</text>
+<rect x="620" y="1194" width="36" height="22" rx="10" fill="#f3f5f7" stroke="#8a94a0" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="638.0" y="1218" text-anchor="middle" font-size="14" font-weight="700" fill="#8a94a0"></text>
+<text x="666" y="1210" font-size="12" fill="#1b2b3a" font-weight="400" text-anchor="start">not built / not needed yet</text>
+<rect x="40" y="1240" width="1430" height="212" rx="10" fill="#f3f5f7" stroke="#8a94a0" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="755.0" y="1264" text-anchor="middle" font-size="14" font-weight="700" fill="#8a94a0">STILL LEFT IN THE BACKEND</text>
+<text x="60" y="1292" font-size="12" fill="#1b2b3a" font-weight="400" text-anchor="start">-  Hindi audio and Marathi mixed with English are not tested; names in Devanagari vs. names the LLM writes in Latin letters are not matched yet</text>
+<text x="60" y="1314" font-size="12" fill="#1b2b3a" font-weight="400" text-anchor="start">-  Word times for IndicConformer pieces (spread evenly now) and for the 2 old videos; glossary / initial prompt for names and acronyms (GST, MSME)</text>
+<text x="60" y="1336" font-size="12" fill="#1b2b3a" font-weight="400" text-anchor="start">-  Long recordings (2-5 h): Groq free-tier audio limits and the CPU time of IndicConformer (about 10 min per hour of speech) are untested at that size</text>
+<text x="60" y="1358" font-size="12" fill="#1b2b3a" font-weight="400" text-anchor="start">-  Hosting: production server, Docker, CORS_ORIGINS for the real site, a database instead of FAISS files, a Groq paid tier or own LLM server (login is NOT needed for now)</text>
+<text x="60" y="1380" font-size="12" fill="#1b2b3a" font-weight="400" text-anchor="start">-  Hand-corrected speaker names reach answers only after Rebuild; videos.json can be overwritten if the worker runs as a separate process; chat memory is not locked</text>
+<text x="60" y="1402" font-size="12" fill="#1b2b3a" font-weight="400" text-anchor="start">-  Retrieval test set (answer quality is unmeasured); speaker count must be given for reliable speaker detection</text>
+<text x="60" y="1424" font-size="12" fill="#1b2b3a" font-weight="400" text-anchor="start">-  Housekeeping: requirements.txt is incomplete; unused NVIDIA libraries (1.2 GB) and Qdrant/pgvector modules; rotate the Groq and Hugging Face keys</text>
+</svg>

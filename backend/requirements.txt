@@ -1,0 +1,11 @@
+flask
+flask-cors
+pandas
+flasgger
+pg8000
+python-dotenv
+qdrant-client
+faiss-cpu
+psycopg[binary]
+mcp>=2
+noisereduce>=3.0

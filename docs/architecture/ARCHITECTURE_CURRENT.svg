@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2320 1760" width="2320" height="1760" font-family="Segoe UI, Inter, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a97b5"/></marker></defs>
+<rect x="0" y="0" width="2320" height="1760" rx="0" fill="#0c1019" stroke="#0c1019" stroke-width="1.4" />
+<text x="40" y="48" font-size="26" fill="#fff" font-weight="700" text-anchor="start">MCCIA Video RAG — architecture as it runs today</text>
+<text x="40" y="72" font-size="13.5" fill="#8b94a9" font-weight="400" text-anchor="start">Every model, store and connector, and the order they are used in. Dec 2026 · backend/*.py, frontend/src, MCP server</text>
+<rect x="1330" y="34" width="22" height="22" rx="6" fill="#2a1d12" stroke="#ff9f43" stroke-width="1.8" />
+<text x="1360" y="50" font-size="12.5" fill="#cdd5e8" font-weight="400" text-anchor="start">Model in the cloud</text>
+<rect x="1570" y="34" width="22" height="22" rx="6" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.8" />
+<text x="1600" y="50" font-size="12.5" fill="#cdd5e8" font-weight="400" text-anchor="start">Model on this PC</text>
+<rect x="1810" y="34" width="22" height="22" rx="6" fill="#1b2028" stroke="#6b7790" stroke-width="1.8" />
+<text x="1840" y="50" font-size="12.5" fill="#cdd5e8" font-weight="400" text-anchor="start">Tool (no AI)</text>
+<rect x="2050" y="34" width="22" height="22" rx="6" fill="#10243a" stroke="#4aa3ff" stroke-width="1.8" stroke-dasharray="4 2" />
+<text x="2080" y="50" font-size="12.5" fill="#cdd5e8" font-weight="400" text-anchor="start">External service</text>
+<rect x="1330" y="62" width="22" height="22" rx="6" fill="#0e2a2a" stroke="#2dd4bf" stroke-width="1.8" />
+<text x="1360" y="78" font-size="12.5" fill="#cdd5e8" font-weight="400" text-anchor="start">Database / store</text>
+<rect x="1570" y="62" width="22" height="22" rx="6" fill="#0e2a2a" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="4 2" />
+<text x="1600" y="78" font-size="12.5" fill="#cdd5e8" font-weight="400" text-anchor="start">Legacy / not used now</text>
+<rect x="40" y="100" width="1500" height="150" rx="16" fill="#141a26" stroke="#4a5878" stroke-width="1.4" />
+<text x="60" y="128" font-size="15.5" fill="#9fb3ff" font-weight="700" text-anchor="start">BROWSER</text>
+<text x="150" y="128" font-size="12.5" fill="#8b94a9" font-weight="400" text-anchor="start">React 19 + Vite · http://localhost:5173</text>
+<rect x="60" y="142" width="71" height="26" rx="13" fill="#1d2433" stroke="#33415f" stroke-width="1" />
+<text x="95.5" y="159.5" font-size="12" fill="#cdd5e8" font-weight="500" text-anchor="middle">ChatPage</text>
+<rect x="139" y="142" width="192" height="26" rx="13" fill="#1d2433" stroke="#33415f" stroke-width="1" />
+<text x="235.0" y="159.5" font-size="12" fill="#cdd5e8" font-weight="500" text-anchor="middle">ChatInput  (/drive  /mail)</text>
+<rect x="339" y="142" width="145" height="26" rx="13" fill="#1d2433" stroke="#33415f" stroke-width="1" />
+<text x="411.5" y="159.5" font-size="12" fill="#cdd5e8" font-weight="500" text-anchor="middle">ConversationSidebar</text>
+<rect x="492" y="142" width="98" height="26" rx="13" fill="#1d2433" stroke="#33415f" stroke-width="1" />
+<text x="541.0" y="159.5" font-size="12" fill="#cdd5e8" font-weight="500" text-anchor="middle">ProcessPanel</text>
+<rect x="598" y="142" width="105" height="26" rx="13" fill="#1d2433" stroke="#33415f" stroke-width="1" />
+<text x="650.5" y="159.5" font-size="12" fill="#cdd5e8" font-weight="500" text-anchor="middle">SectionPlayer</text>
+<rect x="711" y="142" width="286" height="26" rx="13" fill="#1d2433" stroke="#33415f" stroke-width="1" />
+<text x="854.0" y="159.5" font-size="12" fill="#cdd5e8" font-weight="500" text-anchor="middle">SidePanel (transcript · speakers · jobs)</text>
+<rect x="1005" y="142" width="78" height="26" rx="13" fill="#1d2433" stroke="#33415f" stroke-width="1" />
+<text x="1044.0" y="159.5" font-size="12" fill="#cdd5e8" font-weight="500" text-anchor="middle">AuthModal</text>
+<rect x="1091" y="142" width="85" height="26" rx="13" fill="#1d2433" stroke="#33415f" stroke-width="1" />
+<text x="1133.5" y="159.5" font-size="12" fill="#cdd5e8" font-weight="500" text-anchor="middle">DrivePanel</text>
+<rect x="1184" y="142" width="145" height="26" rx="13" fill="#1d2433" stroke="#33415f" stroke-width="1" />
+<text x="1256.5" y="159.5" font-size="12" fill="#cdd5e8" font-weight="500" text-anchor="middle">MailPanel (on hold)</text>
+<rect x="1337" y="142" width="118" height="26" rx="13" fill="#1d2433" stroke="#33415f" stroke-width="1" />
+<text x="1396.0" y="159.5" font-size="12" fill="#cdd5e8" font-weight="500" text-anchor="middle">Connectors menu</text>
+<rect x="60" y="184" width="125" height="26" rx="13" fill="#17202f" stroke="#2c3956" stroke-width="1" />
+<text x="122.5" y="201.5" font-size="12" fill="#9fb0d4" font-weight="500" text-anchor="middle">services: api.js</text>
+<rect x="193" y="184" width="64" height="26" rx="13" fill="#17202f" stroke="#2c3956" stroke-width="1" />
+<text x="225.0" y="201.5" font-size="12" fill="#9fb0d4" font-weight="500" text-anchor="middle">sync.js</text>
+<rect x="265" y="184" width="85" height="26" rx="13" fill="#17202f" stroke="#2c3956" stroke-width="1" />
+<text x="307.5" y="201.5" font-size="12" fill="#9fb0d4" font-weight="500" text-anchor="middle">account.js</text>
+<rect x="358" y="184" width="125" height="26" rx="13" fill="#17202f" stroke="#2c3956" stroke-width="1" />
+<text x="420.5" y="201.5" font-size="12" fill="#9fb0d4" font-weight="500" text-anchor="middle">conversations.js</text>
+<rect x="1620" y="100" width="660" height="150" rx="16" fill="#141a26" stroke="#4a5878" stroke-width="1.4" />
+<text x="1640" y="128" font-size="15.5" fill="#9fb3ff" font-weight="700" text-anchor="start">MCP CLIENTS</text>
+<rect x="1640" y="142" width="178" height="26" rx="13" fill="#1d2433" stroke="#33415f" stroke-width="1" />
+<text x="1729.0" y="159.5" font-size="12" fill="#cdd5e8" font-weight="500" text-anchor="middle">Claude Code  (.mcp.json)</text>
+<rect x="1826" y="142" width="111" height="26" rx="13" fill="#1d2433" stroke="#33415f" stroke-width="1" />
+<text x="1881.5" y="159.5" font-size="12" fill="#cdd5e8" font-weight="500" text-anchor="middle">any MCP client</text>
+<text x="1640" y="206" font-size="12.5" fill="#8b94a9" font-weight="400" text-anchor="start">They ask questions about the videos from outside the web app.</text>
+<rect x="40" y="300" width="1500" height="100" rx="16" fill="#141a26" stroke="#4aa3ff" stroke-width="1.8" />
+<text x="60" y="328" font-size="15.5" fill="#4aa3ff" font-weight="700" text-anchor="start">FLASK API</text>
+<text x="160" y="328" font-size="12.5" fill="#8b94a9" font-weight="400" text-anchor="start">app.py · http://localhost:8000 · ~70 routes · JSON and SSE streaming · Swagger at /api/docs/</text>
+<rect x="60" y="342" width="91" height="26" rx="13" fill="#16263d" stroke="#2b4a73" stroke-width="1" />
+<text x="105.5" y="359.5" font-size="12" fill="#cfe3ff" font-weight="500" text-anchor="middle">/api/auth/*</text>
+<rect x="159" y="342" width="138" height="26" rx="13" fill="#16263d" stroke="#2b4a73" stroke-width="1" />
+<text x="228.0" y="359.5" font-size="12" fill="#cfe3ff" font-weight="500" text-anchor="middle">/api/conversations</text>
+<rect x="305" y="342" width="71" height="26" rx="13" fill="#16263d" stroke="#2b4a73" stroke-width="1" />
+<text x="340.5" y="359.5" font-size="12" fill="#cfe3ff" font-weight="500" text-anchor="middle">/upload*</text>
+<rect x="384" y="342" width="212" height="26" rx="13" fill="#16263d" stroke="#2b4a73" stroke-width="1" />
+<text x="490.0" y="359.5" font-size="12" fill="#cfe3ff" font-weight="500" text-anchor="middle">/api/videos* · process · jobs</text>
+<rect x="604" y="342" width="138" height="26" rx="13" fill="#16263d" stroke="#2b4a73" stroke-width="1" />
+<text x="673.0" y="359.5" font-size="12" fill="#cfe3ff" font-weight="500" text-anchor="middle">/ask · /ask/stream</text>
+<rect x="750" y="342" width="98" height="26" rx="13" fill="#16263d" stroke="#2b4a73" stroke-width="1" />
+<text x="799.0" y="359.5" font-size="12" fill="#cfe3ff" font-weight="500" text-anchor="middle">/api/drive/*</text>
+<rect x="856" y="342" width="91" height="26" rx="13" fill="#16263d" stroke="#2b4a73" stroke-width="1" />
+<text x="901.5" y="359.5" font-size="12" fill="#cfe3ff" font-weight="500" text-anchor="middle">/api/mail/*</text>
+<rect x="955" y="342" width="118" height="26" rx="13" fill="#16263d" stroke="#2b4a73" stroke-width="1" />
+<text x="1014.0" y="359.5" font-size="12" fill="#cfe3ff" font-weight="500" text-anchor="middle">/api/connectors</text>
+<rect x="1081" y="342" width="259" height="26" rx="13" fill="#16263d" stroke="#2b4a73" stroke-width="1" />
+<text x="1210.5" y="359.5" font-size="12" fill="#cfe3ff" font-weight="500" text-anchor="middle">media · clip · transcript · speakers</text>
+<rect x="1620" y="300" width="660" height="100" rx="16" fill="#141a26" stroke="#4a5878" stroke-width="1.4" />
+<text x="1640" y="328" font-size="15.5" fill="#9fb3ff" font-weight="700" text-anchor="start">MCP SERVER</text>
+<text x="1760" y="328" font-size="12.5" fill="#8b94a9" font-weight="400" text-anchor="start">mcp_server.py → mcp_tools.py</text>
+<text x="1640" y="350" font-size="11.8" fill="#aab4cc" font-weight="400" text-anchor="start">13 read-only tools: list_videos · search_video · get_transcript · get_summary</text>
+<text x="1640" y="368" font-size="11.8" fill="#aab4cc" font-weight="400" text-anchor="start">get_speakers · job_status · drive_status/list/info · mail_status/folders/search/read</text>
+<text x="1640" y="386" font-size="11.8" fill="#aab4cc" font-weight="400" text-anchor="start">stdio, or http :8765 · account from MCP_DRIVE_OWNER / MCP_MAIL_OWNER · no send tool</text>
+<path d="M290,250 L290,300" fill="none" stroke="#7d8aa8" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="300" y="282" font-size="11.5" fill="#7d8aa8" font-weight="400" text-anchor="start">fetch · SSE</text>
+<path d="M1970,250 L1970,300" fill="none" stroke="#7d8aa8" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="1980" y="282" font-size="11.5" fill="#7d8aa8" font-weight="400" text-anchor="start">MCP protocol</text>
+<rect x="40" y="470" width="1500" height="345" rx="16" fill="#141a26" stroke="#7aa2ff" stroke-width="1.6" />
+<text x="60" y="498" font-size="15.5" fill="#7aa2ff" font-weight="700" text-anchor="start">① PROCESSING PIPELINE</text>
+<text x="309.2" y="498" font-size="12.5" fill="#8b94a9" font-weight="400" text-anchor="start">jobs.py queue → worker (own process possible) → pipeline.py · each step saves its result and is skipped if done · resumes after a crash</text>
+<rect x="60" y="510" width="232" height="78" rx="10" fill="#1b2437" stroke="#7aa2ff" stroke-width="1.6" />
+<circle cx="80" cy="532" r="12" fill="#7aa2ff"/>
+<text x="80" y="537" font-size="12.5" fill="#0b1020" font-weight="800" text-anchor="middle">1</text>
+<text x="100" y="537" font-size="14" fill="#fff" font-weight="700" text-anchor="start">audio</text>
+<text x="72" y="556" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">ffmpeg → audio_16k.wav</text>
+<text x="72" y="570" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">mono 16 kHz, from the original</text>
+<rect x="308" y="510" width="232" height="78" rx="10" fill="#1b2437" stroke="#7aa2ff" stroke-width="1.6" />
+<circle cx="328" cy="532" r="12" fill="#7aa2ff"/>
+<text x="328" y="537" font-size="12.5" fill="#0b1020" font-weight="800" text-anchor="middle">2</text>
+<text x="348" y="537" font-size="14" fill="#fff" font-weight="700" text-anchor="start">transcribe</text>
+<text x="320" y="556" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">asr.py: cut at silences,</text>
+<text x="320" y="570" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">detect language, route</text>
+<rect x="556" y="510" width="232" height="78" rx="10" fill="#1b2437" stroke="#7aa2ff" stroke-width="1.6" />
+<circle cx="576" cy="532" r="12" fill="#7aa2ff"/>
+<text x="576" y="537" font-size="12.5" fill="#0b1020" font-weight="800" text-anchor="middle">3</text>
+<text x="596" y="537" font-size="14" fill="#fff" font-weight="700" text-anchor="start">speakers</text>
+<text x="568" y="556" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">diarize.py (own process)</text>
+<text x="568" y="570" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">who spoke when</text>
+<rect x="804" y="510" width="232" height="78" rx="10" fill="#1b2437" stroke="#7aa2ff" stroke-width="1.6" />
+<circle cx="824" cy="532" r="12" fill="#7aa2ff"/>
+<text x="824" y="537" font-size="12.5" fill="#0b1020" font-weight="800" text-anchor="middle">4</text>
+<text x="844" y="537" font-size="14" fill="#fff" font-weight="700" text-anchor="start">names</text>
+<text x="816" y="556" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">rule-checked: a name needs</text>
+<text x="816" y="570" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">text support, else Speaker N</text>
+<rect x="1052" y="510" width="232" height="78" rx="10" fill="#1b2437" stroke="#7aa2ff" stroke-width="1.6" />
+<circle cx="1072" cy="532" r="12" fill="#7aa2ff"/>
+<text x="1072" y="537" font-size="12.5" fill="#0b1020" font-weight="800" text-anchor="middle">5</text>
+<text x="1092" y="537" font-size="14" fill="#fff" font-weight="700" text-anchor="start">index</text>
+<text x="1064" y="556" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">chunking.py: speaker turns</text>
+<text x="1064" y="570" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">→ embeddings → vectors</text>
+<rect x="1300" y="510" width="232" height="78" rx="10" fill="#1b2437" stroke="#7aa2ff" stroke-width="1.6" />
+<circle cx="1320" cy="532" r="12" fill="#7aa2ff"/>
+<text x="1320" y="537" font-size="12.5" fill="#0b1020" font-weight="800" text-anchor="middle">6</text>
+<text x="1340" y="537" font-size="14" fill="#fff" font-weight="700" text-anchor="start">summary</text>
+<text x="1312" y="556" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">summarize.py: overview +</text>
+<text x="1312" y="570" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">section summaries</text>
+<path d="M292,549 L308,549" fill="none" stroke="#7aa2ff" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M540,549 L556,549" fill="none" stroke="#7aa2ff" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M788,549 L804,549" fill="none" stroke="#7aa2ff" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M1036,549 L1052,549" fill="none" stroke="#7aa2ff" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M1284,549 L1300,549" fill="none" stroke="#7aa2ff" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<rect x="60" y="606" width="232" height="96" rx="10" fill="#1b2028" stroke="#6b7790" stroke-width="1.6" />
+<text x="70" y="621" font-size="9.5" fill="#6b7790" font-weight="700" text-anchor="start">TOOL</text>
+<text x="70" y="638" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">ffmpeg</text>
+<text x="70" y="654" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">audio_16k.wav</text>
+<text x="70" y="668" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">+ proxy.py: playable copy, clips</text>
+<rect x="308" y="606" width="232" height="56" rx="10" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.6" />
+<text x="318" y="621" font-size="9.5" fill="#a78bfa" font-weight="700" text-anchor="start">MODEL · this PC</text>
+<text x="318" y="638" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">Whisper tiny · language ID</text>
+<text x="318" y="654" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">multilingual, detects language only</text>
+<rect x="308" y="668" width="232" height="56" rx="10" fill="#2a1d12" stroke="#ff9f43" stroke-width="1.6" />
+<text x="318" y="683" font-size="9.5" fill="#ff9f43" font-weight="700" text-anchor="start">MODEL · cloud</text>
+<text x="318" y="700" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">Groq whisper-large-v3-turbo</text>
+<text x="318" y="716" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">English speech · audio is sent to Groq</text>
+<rect x="308" y="730" width="232" height="56" rx="10" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.6" />
+<text x="318" y="745" font-size="9.5" fill="#a78bfa" font-weight="700" text-anchor="start">MODEL · this PC</text>
+<text x="318" y="762" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">IndicConformer 600M</text>
+<text x="318" y="778" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">Hindi · Marathi · other Indian languages</text>
+<rect x="556" y="606" width="232" height="76" rx="10" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.6" />
+<text x="566" y="621" font-size="9.5" fill="#a78bfa" font-weight="700" text-anchor="start">MODEL · this PC</text>
+<text x="566" y="638" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">sherpa-onnx · pyannote seg-3.0</text>
+<text x="566" y="654" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">finds where the speaker changes</text>
+<rect x="556" y="690" width="232" height="76" rx="10" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.6" />
+<text x="566" y="705" font-size="9.5" fill="#a78bfa" font-weight="700" text-anchor="start">MODEL · this PC</text>
+<text x="566" y="722" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">WeSpeaker ResNet34</text>
+<text x="566" y="738" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">tells which voice is which</text>
+<rect x="804" y="606" width="232" height="96" rx="10" fill="#2a1d12" stroke="#ff9f43" stroke-width="1.6" />
+<text x="814" y="621" font-size="9.5" fill="#ff9f43" font-weight="700" text-anchor="start">MODEL · cloud</text>
+<text x="814" y="638" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">Gemini gemini-3.5-flash-lite</text>
+<text x="814" y="654" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">reads the transcript: who takes</text>
+<text x="814" y="668" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">part; proposes the names</text>
+<rect x="1052" y="606" width="232" height="76" rx="10" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.6" />
+<text x="1062" y="621" font-size="9.5" fill="#a78bfa" font-weight="700" text-anchor="start">MODEL · this PC</text>
+<text x="1062" y="638" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">fastembed · BGE-small-en-v1.5</text>
+<text x="1062" y="654" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">English videos · 384 numbers each</text>
+<rect x="1052" y="690" width="232" height="76" rx="10" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.6" />
+<text x="1062" y="705" font-size="9.5" fill="#a78bfa" font-weight="700" text-anchor="start">MODEL · this PC</text>
+<text x="1062" y="722" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">paraphrase-multilingual-MiniLM</text>
+<text x="1062" y="738" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">videos with Hindi / Marathi</text>
+<rect x="1300" y="606" width="232" height="96" rx="10" fill="#2a1d12" stroke="#ff9f43" stroke-width="1.6" />
+<text x="1310" y="621" font-size="9.5" fill="#ff9f43" font-weight="700" text-anchor="start">MODEL · cloud</text>
+<text x="1310" y="638" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">Gemini gemini-3.5-flash-lite</text>
+<text x="1310" y="654" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">section summaries, then one</text>
+<text x="1310" y="668" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">overview of the whole video</text>
+<text x="424.0" y="806" font-size="10.5" fill="#8b94a9" font-weight="400" text-anchor="middle">fallbacks: Whisper small · base.en (this PC)</text>
+<rect x="40" y="830" width="1500" height="290" rx="16" fill="#141a26" stroke="#34d399" stroke-width="1.6" />
+<text x="60" y="858" font-size="15.5" fill="#34d399" font-weight="700" text-anchor="start">② QUESTION PATH</text>
+<text x="242.0" y="858" font-size="12.5" fill="#8b94a9" font-weight="400" text-anchor="start">POST /ask · /ask/stream (words appear live) · conversation saved on the server</text>
+<rect x="60" y="870" width="232" height="78" rx="10" fill="#1b2437" stroke="#34d399" stroke-width="1.6" />
+<circle cx="80" cy="892" r="12" fill="#34d399"/>
+<text x="80" y="897" font-size="12.5" fill="#0b1020" font-weight="800" text-anchor="middle">1</text>
+<text x="100" y="897" font-size="14" fill="#fff" font-weight="700" text-anchor="start">question</text>
+<text x="72" y="916" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">text + conversation_id</text>
+<text x="72" y="930" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">+ the video being open</text>
+<rect x="308" y="870" width="232" height="78" rx="10" fill="#1b2437" stroke="#34d399" stroke-width="1.6" />
+<circle cx="328" cy="892" r="12" fill="#34d399"/>
+<text x="328" y="897" font-size="12.5" fill="#0b1020" font-weight="800" text-anchor="middle">2</text>
+<text x="348" y="897" font-size="14" fill="#fff" font-weight="700" text-anchor="start">rewrite</text>
+<text x="320" y="916" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">memory.py: a follow-up becomes</text>
+<text x="320" y="930" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">a stand-alone question</text>
+<rect x="556" y="870" width="232" height="78" rx="10" fill="#1b2437" stroke="#34d399" stroke-width="1.6" />
+<circle cx="576" cy="892" r="12" fill="#34d399"/>
+<text x="576" y="897" font-size="12.5" fill="#0b1020" font-weight="800" text-anchor="middle">3</text>
+<text x="596" y="897" font-size="14" fill="#fff" font-weight="700" text-anchor="start">find passages</text>
+<text x="568" y="916" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">retrieval.py: time window,</text>
+<text x="568" y="930" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">keyword BM25 + meaning search</text>
+<rect x="804" y="870" width="232" height="78" rx="10" fill="#1b2437" stroke="#34d399" stroke-width="1.6" />
+<circle cx="824" cy="892" r="12" fill="#34d399"/>
+<text x="824" y="897" font-size="12.5" fill="#0b1020" font-weight="800" text-anchor="middle">4</text>
+<text x="844" y="897" font-size="14" fill="#fff" font-weight="700" text-anchor="start">build context</text>
+<text x="816" y="916" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">overview + section summaries</text>
+<text x="816" y="930" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">+ best passages, speaker names</text>
+<rect x="1052" y="870" width="232" height="78" rx="10" fill="#1b2437" stroke="#34d399" stroke-width="1.6" />
+<circle cx="1072" cy="892" r="12" fill="#34d399"/>
+<text x="1072" y="897" font-size="12.5" fill="#0b1020" font-weight="800" text-anchor="middle">5</text>
+<text x="1092" y="897" font-size="14" fill="#fff" font-weight="700" text-anchor="start">write answer</text>
+<text x="1064" y="916" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">llm.py: instruction sheet,</text>
+<text x="1064" y="930" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">fallback model, retries</text>
+<rect x="1300" y="870" width="232" height="78" rx="10" fill="#1b2437" stroke="#34d399" stroke-width="1.6" />
+<circle cx="1320" cy="892" r="12" fill="#34d399"/>
+<text x="1320" y="897" font-size="12.5" fill="#0b1020" font-weight="800" text-anchor="middle">6</text>
+<text x="1340" y="897" font-size="14" fill="#fff" font-weight="700" text-anchor="start">save + stream</text>
+<text x="1312" y="916" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">chats.py stores both messages;</text>
+<text x="1312" y="930" font-size="11.3" fill="#aab4cc" font-weight="400" text-anchor="start">citations with timestamps</text>
+<path d="M292,909 L308,909" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M540,909 L556,909" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M788,909 L804,909" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M1036,909 L1052,909" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M1284,909 L1300,909" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<rect x="308" y="966" width="232" height="56" rx="10" fill="#2a1d12" stroke="#ff9f43" stroke-width="1.6" />
+<text x="318" y="981" font-size="9.5" fill="#ff9f43" font-weight="700" text-anchor="start">MODEL · cloud</text>
+<text x="318" y="998" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">Gemini gemini-3.5-flash-lite</text>
+<text x="318" y="1014" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">rewrite + memory summary</text>
+<rect x="556" y="966" width="232" height="56" rx="10" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.6" />
+<text x="566" y="981" font-size="9.5" fill="#a78bfa" font-weight="700" text-anchor="start">MODEL · this PC</text>
+<text x="566" y="998" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">fastembed (same model as index)</text>
+<text x="566" y="1014" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">turns the question into a vector</text>
+<rect x="1052" y="966" width="232" height="56" rx="10" fill="#2a1d12" stroke="#ff9f43" stroke-width="1.6" />
+<text x="1062" y="981" font-size="9.5" fill="#ff9f43" font-weight="700" text-anchor="start">MODEL · cloud</text>
+<text x="1062" y="998" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">Gemini · fallback gemini-3.1-flash-lite</text>
+<text x="1062" y="1014" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">answers; streamed to the page</text>
+<rect x="60" y="1032" width="744" height="70" rx="10" fill="#12261f" stroke="#34d399" stroke-width="1.2" stroke-dasharray="5 3" />
+<text x="74" y="1052" font-size="12.5" fill="#7ef0c0" font-weight="700" text-anchor="start">listing.py  — “list all …” questions</text>
+<text x="74" y="1070" font-size="11.5" fill="#aab4cc" font-weight="400" text-anchor="start">reads EVERY passage in batches, merges and counts in code</text>
+<text x="74" y="1085" font-size="11.5" fill="#aab4cc" font-weight="400" text-anchor="start">→ Gemini only extracts per batch and writes the intro (many calls)</text>
+<rect x="816" y="1032" width="724" height="70" rx="10" fill="#12261f" stroke="#34d399" stroke-width="1.2" stroke-dasharray="5 3" />
+<text x="830" y="1052" font-size="12.5" fill="#7ef0c0" font-weight="700" text-anchor="start">agent.py  — “Video tools” switch (tool-calling answers)</text>
+<text x="830" y="1070" font-size="11.5" fill="#aab4cc" font-weight="400" text-anchor="start">Gemini may call search / transcript / summary / speakers itself</text>
+<text x="830" y="1085" font-size="11.5" fill="#aab4cc" font-weight="400" text-anchor="start">(max 4 rounds, locked to the open video) — same functions as the MCP server</text>
+<rect x="40" y="1150" width="1500" height="215" rx="16" fill="#141a26" stroke="#fbbf24" stroke-width="1.6" />
+<text x="60" y="1178" font-size="15.5" fill="#fbbf24" font-weight="700" text-anchor="start">③ CONNECTORS</text>
+<text x="208.39999999999998" y="1178" font-size="12.5" fill="#8b94a9" font-weight="400" text-anchor="start">/drive and /mail windows · each account connects its own Google / Zoho</text>
+<rect x="60" y="1190" width="730" height="155" rx="12" fill="#1b2437" stroke="#fbbf24" stroke-width="1.2" />
+<text x="76" y="1214" font-size="14" fill="#fff" font-weight="700" text-anchor="start">gdrive.py  — Google Drive (read-only)</text>
+<text x="76" y="1236" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">OAuth sign-in → refresh token stored encrypted (Fernet)</text>
+<text x="76" y="1254" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">“Roots”: only the folders the user allows, checked on the server</text>
+<text x="76" y="1272" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">browse · search · import (8 MB pieces, resumable, pause + reconnect)</text>
+<text x="76" y="1290" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">import → registers the file → queues ① automatically</text>
+<rect x="560" y="1196" width="222" height="54" rx="10" fill="#10243a" stroke="#4aa3ff" stroke-width="1.6" stroke-dasharray="5 3" />
+<text x="570" y="1211" font-size="9.5" fill="#4aa3ff" font-weight="700" text-anchor="start">EXTERNAL</text>
+<text x="570" y="1228" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">Google Drive API · OAuth · Picker</text>
+<text x="570" y="1244" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">cloud service</text>
+<rect x="810" y="1190" width="710" height="155" rx="12" fill="#1b2437" stroke="#6b7790" stroke-width="1.2" stroke-dasharray="6 4" />
+<text x="826" y="1214" font-size="14" fill="#fff" font-weight="700" text-anchor="start">zmail.py  — Zoho Mail (ON HOLD, no keys)</text>
+<text x="826" y="1236" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">OAuth → encrypted tokens · read mail · write mail</text>
+<text x="826" y="1254" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">sending = Review, then confirm (signed, one-time, 10 per hour)</text>
+<text x="826" y="1272" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">MCP gets read-only mail tools, never a send tool</text>
+<rect x="1290" y="1196" width="222" height="54" rx="10" fill="#10243a" stroke="#4aa3ff" stroke-width="1.6" stroke-dasharray="5 3" />
+<text x="1300" y="1211" font-size="9.5" fill="#4aa3ff" font-weight="700" text-anchor="start">EXTERNAL</text>
+<text x="1300" y="1228" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="start">Zoho Mail API</text>
+<text x="1300" y="1244" font-size="11" fill="#b5bbcc" font-weight="400" text-anchor="start">cloud service · not connected</text>
+<path d="M290,400 L290,470" fill="none" stroke="#4aa3ff" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="300" y="440" font-size="11.5" fill="#4aa3ff" font-weight="400" text-anchor="start">process · jobs · ask · drive · mail</text>
+<text x="1620" y="452" font-size="15.5" fill="#2dd4bf" font-weight="700" text-anchor="start">DATABASES AND STORES</text>
+<rect x="1620" y="470" width="660" height="92" rx="14" fill="#0e2a2a" stroke="#2dd4bf" stroke-width="1.8" />
+<ellipse cx="2246" cy="492" rx="18" ry="7" fill="none" stroke="#2dd4bf" stroke-width="1.4"/><path d="M2228,492 v12 a18,7 0 0 0 36,0 v-12" fill="none" stroke="#2dd4bf" stroke-width="1.4"/>
+<text x="1634" y="489" font-size="9.5" fill="#2dd4bf" font-weight="700" text-anchor="start">DATABASE</text>
+<text x="1634" y="508" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">jobs.db  ·  SQLite (this PC)</text>
+<text x="1634" y="526" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">the processing queue: jobs, stage by stage, heartbeat, attempts</text>
+<text x="1634" y="541" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">used by jobs.py</text>
+<rect x="1620" y="576" width="660" height="118" rx="14" fill="#0e2a2a" stroke="#2dd4bf" stroke-width="1.8" />
+<ellipse cx="2246" cy="598" rx="18" ry="7" fill="none" stroke="#2dd4bf" stroke-width="1.4"/><path d="M2228,598 v12 a18,7 0 0 0 36,0 v-12" fill="none" stroke="#2dd4bf" stroke-width="1.4"/>
+<text x="1634" y="595" font-size="9.5" fill="#2dd4bf" font-weight="700" text-anchor="start">FILES</text>
+<text x="1634" y="614" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">Work folder  ·  D:\mccia-work\&lt;video_id&gt;\</text>
+<text x="1634" y="632" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">audio_16k.wav · transcript.json · language.json · speakers.json</text>
+<text x="1634" y="647" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">speaker_names.json · participants.json · index.json · summary.json</text>
+<text x="1634" y="662" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">playable copy and section clips</text>
+<rect x="1620" y="708" width="660" height="100" rx="14" fill="#0e2a2a" stroke="#2dd4bf" stroke-width="1.8" />
+<ellipse cx="2246" cy="730" rx="18" ry="7" fill="none" stroke="#2dd4bf" stroke-width="1.4"/><path d="M2228,730 v12 a18,7 0 0 0 36,0 v-12" fill="none" stroke="#2dd4bf" stroke-width="1.4"/>
+<text x="1634" y="727" font-size="9.5" fill="#2dd4bf" font-weight="700" text-anchor="start">VECTOR DATABASE</text>
+<text x="1634" y="746" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">FAISS vector store  ·  backend/vector_store/faiss/</text>
+<text x="1634" y="764" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">&lt;video&gt;.faiss (vectors) + &lt;video&gt;.json (passage text, times, speakers)</text>
+<text x="1634" y="779" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">videos.json = the list of videos and their status  (default store)</text>
+<rect x="1620" y="822" width="660" height="86" rx="14" fill="#0e2a2a" stroke="#2dd4bf" stroke-width="1.8" />
+<ellipse cx="2246" cy="844" rx="18" ry="7" fill="none" stroke="#2dd4bf" stroke-width="1.4"/><path d="M2228,844 v12 a18,7 0 0 0 36,0 v-12" fill="none" stroke="#2dd4bf" stroke-width="1.4"/>
+<text x="1634" y="841" font-size="9.5" fill="#2dd4bf" font-weight="700" text-anchor="start">FILES</text>
+<text x="1634" y="860" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">Chat memory  ·  backend/memory/*.json</text>
+<text x="1634" y="878" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">the AI's memory per session: last turns + running summary</text>
+<text x="1634" y="893" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">(571 files; separate from the saved chats)</text>
+<rect x="1620" y="922" width="660" height="190" rx="14" fill="#0e2a2a" stroke="#2dd4bf" stroke-width="1.8" />
+<ellipse cx="2246" cy="944" rx="18" ry="7" fill="none" stroke="#2dd4bf" stroke-width="1.4"/><path d="M2228,944 v12 a18,7 0 0 0 36,0 v-12" fill="none" stroke="#2dd4bf" stroke-width="1.4"/>
+<text x="1634" y="941" font-size="9.5" fill="#2dd4bf" font-weight="700" text-anchor="start">DATABASE</text>
+<text x="1634" y="960" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">Neon Postgres  ·  cloud, US East  (DATABASE_URL)</text>
+<text x="1634" y="978" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">users · sessions                    → auth.py (accounts, sign-in)</text>
+<text x="1634" y="993" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">conversations · messages          → chats.py (saved chats, sources)</text>
+<text x="1634" y="1008" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">drive_tokens (encrypted)          → gdrive.py</text>
+<text x="1634" y="1023" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">drive_roots (allowed folders)    → gdrive.py</text>
+<text x="1634" y="1038" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">mail_tokens (encrypted)           → zmail.py</text>
+<text x="1634" y="1053" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start"></text>
+<text x="1634" y="1068" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">each call from this PC costs ~0.7 s → short memos kept in memory</text>
+<rect x="1620" y="1126" width="660" height="92" rx="14" fill="#0e2a2a" stroke="#2dd4bf" stroke-width="1.8" />
+<ellipse cx="2246" cy="1148" rx="18" ry="7" fill="none" stroke="#2dd4bf" stroke-width="1.4"/><path d="M2228,1148 v12 a18,7 0 0 0 36,0 v-12" fill="none" stroke="#2dd4bf" stroke-width="1.4"/>
+<text x="1634" y="1145" font-size="9.5" fill="#2dd4bf" font-weight="700" text-anchor="start">FILES</text>
+<text x="1634" y="1164" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">Videos  ·  D:\mccia-videos  (+ old videos-folder)</text>
+<text x="1634" y="1182" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">the original files: uploads and Drive imports, never changed</text>
+<text x="1634" y="1197" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">big uploads go straight here in 8 MB pieces</text>
+<rect x="1620" y="1232" width="660" height="148" rx="14" fill="#161a22" stroke="#6b7790" stroke-width="1.8" stroke-dasharray="6 4" />
+<ellipse cx="2246" cy="1254" rx="18" ry="7" fill="none" stroke="#6b7790" stroke-width="1.4"/><path d="M2228,1254 v12 a18,7 0 0 0 36,0 v-12" fill="none" stroke="#6b7790" stroke-width="1.4"/>
+<text x="1634" y="1251" font-size="9.5" fill="#6b7790" font-weight="700" text-anchor="start">LEGACY</text>
+<text x="1634" y="1270" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">Not used now (kept)</text>
+<text x="1634" y="1288" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">chat.db — old local SQLite chats, already copied to Neon</text>
+<text x="1634" y="1303" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">pg_store.py + videos/chunks tables in Neon — pgvector option</text>
+<text x="1634" y="1318" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">(VECTOR_STORE=pg), switched off on purpose (database is far)</text>
+<text x="1634" y="1333" font-size="11.5" fill="#b9c7c7" font-weight="400" text-anchor="start">qdrant_store.py, pgvector.py — earlier vector database attempts</text>
+<path d="M1540,500 L1620,516" fill="none" stroke="#7aa2ff" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M1540,560 L1620,634" fill="none" stroke="#7aa2ff" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M1540,640 L1620,758" fill="none" stroke="#7aa2ff" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M1540,700 L1572,700 L1572,1160 L1620,1160" fill="none" stroke="#7aa2ff" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="1546" y="1152" font-size="10.5" fill="#7aa2ff" font-weight="400" text-anchor="start">reads</text>
+<path d="M1540,870 L1584,870 L1584,782 L1620,782" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="1546" y="864" font-size="10.5" fill="#34d399" font-weight="400" text-anchor="start">search</text>
+<path d="M1540,935 L1620,862" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="1548" y="950" font-size="10.5" fill="#34d399" font-weight="400" text-anchor="start">memory</text>
+<path d="M1540,1000 L1596,1000 L1596,1010 L1620,1010" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="1546" y="1016" font-size="10.5" fill="#34d399" font-weight="400" text-anchor="start">chats</text>
+<path d="M1540,1300 L1608,1300 L1608,1090 L1620,1090" fill="none" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="1546" y="1294" font-size="10.5" fill="#fbbf24" font-weight="400" text-anchor="start">tokens</text>
+<rect x="40" y="1450" width="2240" height="290" rx="16" fill="#141a26" stroke="#a78bfa" stroke-width="1.6" />
+<text x="60" y="1480" font-size="15.5" fill="#c4b5fd" font-weight="700" text-anchor="start">EVERY MODEL IN ONE PLACE</text>
+<text x="60" y="1508" font-size="12" fill="#8b94a9" font-weight="700" text-anchor="start">Model</text>
+<text x="560" y="1508" font-size="12" fill="#8b94a9" font-weight="700" text-anchor="start">Used for</text>
+<text x="1450" y="1508" font-size="12" fill="#8b94a9" font-weight="700" text-anchor="start">Where it runs</text>
+<text x="1830" y="1508" font-size="12" fill="#8b94a9" font-weight="700" text-anchor="start">Settings</text>
+<text x="60" y="1534" font-size="12" fill="#ffffff" font-weight="600" text-anchor="start">Gemini  gemini-3.5-flash-lite  (fallback gemini-3.1-flash-lite)</text>
+<text x="560" y="1534" font-size="11.8" fill="#e6e9f2" font-weight="400" text-anchor="start">answers (normal + streaming), overviews, “list all” extraction, tool-calling, follow-up rewrite, speaker names, memory summary</text>
+<text x="1450" y="1534" font-size="11.8" fill="#ff9f43" font-weight="400" text-anchor="start">Cloud · Google Gemini API</text>
+<text x="1830" y="1534" font-size="11.2" fill="#8b94a9" font-weight="400" text-anchor="start">LLM_MODEL, LLM_FALLBACK_MODELS, LLM_BASE_URL</text>
+<text x="60" y="1563" font-size="12" fill="#ffffff" font-weight="600" text-anchor="start">Groq  whisper-large-v3-turbo</text>
+<text x="560" y="1563" font-size="11.8" fill="#e6e9f2" font-weight="400" text-anchor="start">English speech to text (audio is sent to Groq)</text>
+<text x="1450" y="1563" font-size="11.8" fill="#ff9f43" font-weight="400" text-anchor="start">Cloud · Groq</text>
+<text x="1830" y="1563" font-size="11.2" fill="#8b94a9" font-weight="400" text-anchor="start">GROQ_ASR_MODEL, ASR_ENGLISH</text>
+<text x="60" y="1592" font-size="12" fill="#ffffff" font-weight="600" text-anchor="start">AI4Bharat IndicConformer 600M</text>
+<text x="560" y="1592" font-size="11.8" fill="#e6e9f2" font-weight="400" text-anchor="start">Hindi, Marathi and other Indian-language speech to text</text>
+<text x="1450" y="1592" font-size="11.8" fill="#a78bfa" font-weight="400" text-anchor="start">This PC (files on D:\mccia-models\hf)</text>
+<text x="1830" y="1592" font-size="11.2" fill="#8b94a9" font-weight="400" text-anchor="start">INDIC_DECODER, HF_HUB_CACHE</text>
+<text x="60" y="1621" font-size="12" fill="#ffffff" font-weight="600" text-anchor="start">Whisper tiny  ·  small  ·  base.en</text>
+<text x="560" y="1621" font-size="11.8" fill="#e6e9f2" font-weight="400" text-anchor="start">tiny = language of each speech piece; small = Indian-language fallback; base.en = English fallback</text>
+<text x="1450" y="1621" font-size="11.8" fill="#a78bfa" font-weight="400" text-anchor="start">This PC</text>
+<text x="1830" y="1621" font-size="11.2" fill="#8b94a9" font-weight="400" text-anchor="start">ASR_LID_MODEL, ASR_FALLBACK_MODEL, WHISPER_MODEL</text>
+<text x="60" y="1650" font-size="12" fill="#ffffff" font-weight="600" text-anchor="start">sherpa-onnx pyannote-segmentation-3.0 + WeSpeaker ResNet34</text>
+<text x="560" y="1650" font-size="11.8" fill="#e6e9f2" font-weight="400" text-anchor="start">who spoke when (speaker turns)</text>
+<text x="1450" y="1650" font-size="11.8" fill="#a78bfa" font-weight="400" text-anchor="start">This PC · separate process</text>
+<text x="1830" y="1650" font-size="11.2" fill="#8b94a9" font-weight="400" text-anchor="start">num_speakers on /process</text>
+<text x="60" y="1679" font-size="12" fill="#ffffff" font-weight="600" text-anchor="start">fastembed  BGE-small-en-v1.5  ·  paraphrase-multilingual-MiniLM-L12-v2</text>
+<text x="560" y="1679" font-size="11.8" fill="#e6e9f2" font-weight="400" text-anchor="start">vectors for passages and for the question (English / Hindi-Marathi videos)</text>
+<text x="1450" y="1679" font-size="11.8" fill="#a78bfa" font-weight="400" text-anchor="start">This PC</text>
+<text x="1830" y="1679" font-size="11.2" fill="#8b94a9" font-weight="400" text-anchor="start">EMBED_MODEL, EMBED_MODEL_MULTI</text>
+<text x="60" y="1708" font-size="12" fill="#8b94a9" font-weight="600" text-anchor="start">Qwen3-4B-Instruct-2507  (Q4_K_M, and a Q3_K_M re-quantised copy)</text>
+<text x="560" y="1708" font-size="11.8" fill="#8b94a9" font-weight="400" text-anchor="start">NOT connected to the app: files only, kept on D:\mccia-models\llm</text>
+<text x="1450" y="1708" font-size="11.8" fill="#8b94a9" font-weight="400" text-anchor="start">This PC (does not fit in free RAM)</text>
+<text x="1830" y="1708" font-size="11.2" fill="#8b94a9" font-weight="400" text-anchor="start">—</text>
+</svg>

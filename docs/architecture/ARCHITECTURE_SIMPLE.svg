@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 880" width="1600" height="880" font-family="Segoe UI, Inter, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a97b5"/></marker></defs>
+<rect x="0" y="0" width="1600" height="880" rx="0" fill="#0c1019" stroke="#0c1019" stroke-width="1.6"/>
+<text x="40" y="50" font-size="26" fill="#fff" font-weight="700" text-anchor="start">MCCIA Video RAG — architecture, simplified</text>
+<text x="40" y="74" font-size="13.5" fill="#8b94a9" font-weight="400" text-anchor="start">Same system as the detailed drawing, with fewer boxes. Orange = model in the cloud · violet = model on this PC · blue dashed = outside service</text>
+<rect x="40" y="100" width="980" height="70" rx="14" fill="#141a26" stroke="#4a5878" stroke-width="1.6"/>
+<text x="60" y="128" font-size="15" fill="#9fb3ff" font-weight="700" text-anchor="start">BROWSER</text>
+<text x="150" y="128" font-size="13" fill="#aab4cc" font-weight="400" text-anchor="start">React web app · chat, /drive and /mail windows, video player, sign-in</text>
+<text x="60" y="152" font-size="12" fill="#8b94a9" font-weight="400" text-anchor="start">http://localhost:5173</text>
+<rect x="1060" y="100" width="500" height="70" rx="14" fill="#141a26" stroke="#4a5878" stroke-width="1.6"/>
+<text x="1080" y="128" font-size="15" fill="#9fb3ff" font-weight="700" text-anchor="start">MCP CLIENTS</text>
+<text x="1080" y="152" font-size="12.5" fill="#aab4cc" font-weight="400" text-anchor="start">Claude Code or any MCP client, from outside the web app</text>
+<rect x="40" y="215" width="980" height="70" rx="14" fill="#141a26" stroke="#4aa3ff" stroke-width="1.9"/>
+<text x="60" y="243" font-size="15" fill="#4aa3ff" font-weight="700" text-anchor="start">FLASK API</text>
+<text x="160" y="243" font-size="13" fill="#aab4cc" font-weight="400" text-anchor="start">~70 routes: sign-in · chats · upload · process · ask · Drive · Mail</text>
+<text x="60" y="267" font-size="12" fill="#8b94a9" font-weight="400" text-anchor="start">http://localhost:8000</text>
+<rect x="1060" y="215" width="500" height="70" rx="14" fill="#141a26" stroke="#4a5878" stroke-width="1.6"/>
+<text x="1080" y="243" font-size="15" fill="#9fb3ff" font-weight="700" text-anchor="start">MCP SERVER</text>
+<text x="1080" y="267" font-size="12.5" fill="#aab4cc" font-weight="400" text-anchor="start">13 read-only tools · reads the stores below · no send tool</text>
+<path d="M530,170 L530,215" fill="none" stroke="#7d8aa8" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="540" y="198" font-size="11.5" fill="#7d8aa8" font-weight="400" text-anchor="start">web requests</text>
+<path d="M1310,170 L1310,215" fill="none" stroke="#7d8aa8" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<rect x="40" y="335" width="316" height="300" rx="16" fill="#141a26" stroke="#7aa2ff" stroke-width="1.8"/>
+<text x="58" y="363" font-size="15.5" fill="#7aa2ff" font-weight="700" text-anchor="start">① Process a video</text>
+<text x="58" y="383" font-size="12" fill="#8b94a9" font-weight="400" text-anchor="start">a video becomes searchable, with speakers</text>
+<text x="58" y="411" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">Runs as a background job; every step is saved</text>
+<text x="58" y="429" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">and skipped if already done, so it resumes.</text>
+<text x="58" y="463" font-size="12" fill="#8b94a9" font-weight="700" text-anchor="start">Models used:</text>
+<rect x="58" y="475" width="107" height="28" rx="14" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="111.5" y="493.5" font-size="12" fill="#fff" font-weight="600" text-anchor="middle">Whisper tiny</text>
+<rect x="173" y="475" width="107" height="28" rx="14" fill="#2a1d12" stroke="#ff9f43" stroke-width="1.5"/>
+<text x="226.5" y="493.5" font-size="12" fill="#fff" font-weight="600" text-anchor="middle">Groq Whisper</text>
+<rect x="58" y="511" width="121" height="28" rx="14" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="118.5" y="529.5" font-size="12" fill="#fff" font-weight="600" text-anchor="middle">IndicConformer</text>
+<rect x="187" y="511" width="100" height="28" rx="14" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="237.0" y="529.5" font-size="12" fill="#fff" font-weight="600" text-anchor="middle">sherpa-onnx</text>
+<rect x="58" y="547" width="107" height="28" rx="14" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="111.5" y="565.5" font-size="12" fill="#fff" font-weight="600" text-anchor="middle">BGE / MiniLM</text>
+<rect x="173" y="547" width="64" height="28" rx="14" fill="#2a1d12" stroke="#ff9f43" stroke-width="1.5"/>
+<text x="205.0" y="565.5" font-size="12" fill="#fff" font-weight="600" text-anchor="middle">Gemini</text>
+<text x="58" y="603" font-size="11.5" fill="#8b94a9" font-weight="400" text-anchor="start">Gemini: speaker names and the overview</text>
+<rect x="372" y="335" width="316" height="300" rx="16" fill="#141a26" stroke="#34d399" stroke-width="1.8"/>
+<text x="390" y="363" font-size="15.5" fill="#34d399" font-weight="700" text-anchor="start">② Ask a question</text>
+<text x="390" y="383" font-size="12" fill="#8b94a9" font-weight="400" text-anchor="start">rewrite → find passages → build context → answer</text>
+<text x="390" y="411" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">Finds the best passages (time, keywords,</text>
+<text x="390" y="429" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">meaning), then writes the answer with</text>
+<text x="390" y="447" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">timestamps. “List all” and Video tools</text>
+<text x="390" y="465" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">routes use the same models.</text>
+<text x="390" y="503" font-size="12" fill="#8b94a9" font-weight="700" text-anchor="start">Models used:</text>
+<rect x="390" y="515" width="107" height="28" rx="14" fill="#1f1a33" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="443.5" y="533.5" font-size="12" fill="#fff" font-weight="600" text-anchor="middle">BGE / MiniLM</text>
+<rect x="505" y="515" width="64" height="28" rx="14" fill="#2a1d12" stroke="#ff9f43" stroke-width="1.5"/>
+<text x="537.0" y="533.5" font-size="12" fill="#fff" font-weight="600" text-anchor="middle">Gemini</text>
+<text x="390" y="603" font-size="11.5" fill="#8b94a9" font-weight="400" text-anchor="start">BGE / MiniLM: question vector · Gemini: answer</text>
+<rect x="704" y="335" width="316" height="300" rx="16" fill="#141a26" stroke="#fbbf24" stroke-width="1.8"/>
+<text x="722" y="363" font-size="15.5" fill="#fbbf24" font-weight="700" text-anchor="start">③ Connectors</text>
+<text x="722" y="383" font-size="12" fill="#8b94a9" font-weight="400" text-anchor="start">Google Drive · Zoho Mail</text>
+<text x="722" y="411" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">Drive: sign in, choose allowed folders,</text>
+<text x="722" y="429" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">import a file → starts ① by itself.</text>
+<text x="722" y="447" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">Mail: read and write mail, sending needs</text>
+<text x="722" y="465" font-size="12" fill="#aab4cc" font-weight="400" text-anchor="start">a review and confirmation (on hold).</text>
+<text x="722" y="503" font-size="12" fill="#8b94a9" font-weight="700" text-anchor="start">Outside services:</text>
+<rect x="722" y="515" width="107" height="28" rx="14" fill="#10243a" stroke="#4aa3ff" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="775.5" y="533.5" font-size="12" fill="#fff" font-weight="600" text-anchor="middle">Google Drive</text>
+<rect x="837" y="515" width="85" height="28" rx="14" fill="#10243a" stroke="#4aa3ff" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="879.5" y="533.5" font-size="12" fill="#fff" font-weight="600" text-anchor="middle">Zoho Mail</text>
+<path d="M300,285 L300,335" fill="none" stroke="#4aa3ff" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M530,285 L530,335" fill="none" stroke="#4aa3ff" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M860,285 L860,335" fill="none" stroke="#4aa3ff" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<rect x="1060" y="335" width="500" height="300" rx="16" fill="#141a26" stroke="#a78bfa" stroke-width="1.8"/>
+<text x="1078" y="363" font-size="15.5" fill="#c4b5fd" font-weight="700" text-anchor="start">THE MODELS</text>
+<circle cx="1084" cy="389" r="6" fill="#ff9f43"/>
+<text x="1100" y="393" font-size="13" fill="#fff" font-weight="600" text-anchor="start">Gemini 3.5 flash-lite</text>
+<text x="1100" y="409" font-size="11.5" fill="#8b94a9" font-weight="400" text-anchor="start">answers, summaries, names, tool-calling</text>
+<circle cx="1084" cy="427" r="6" fill="#ff9f43"/>
+<text x="1100" y="431" font-size="13" fill="#fff" font-weight="600" text-anchor="start">Groq Whisper large-v3-turbo</text>
+<text x="1100" y="447" font-size="11.5" fill="#8b94a9" font-weight="400" text-anchor="start">English speech to text</text>
+<circle cx="1084" cy="465" r="6" fill="#a78bfa"/>
+<text x="1100" y="469" font-size="13" fill="#fff" font-weight="600" text-anchor="start">IndicConformer 600M</text>
+<text x="1100" y="485" font-size="11.5" fill="#8b94a9" font-weight="400" text-anchor="start">Hindi / Marathi speech to text</text>
+<circle cx="1084" cy="503" r="6" fill="#a78bfa"/>
+<text x="1100" y="507" font-size="13" fill="#fff" font-weight="600" text-anchor="start">Whisper tiny</text>
+<text x="1100" y="523" font-size="11.5" fill="#8b94a9" font-weight="400" text-anchor="start">finds the language of each piece</text>
+<circle cx="1084" cy="541" r="6" fill="#a78bfa"/>
+<text x="1100" y="545" font-size="13" fill="#fff" font-weight="600" text-anchor="start">sherpa-onnx pyannote + WeSpeaker</text>
+<text x="1100" y="561" font-size="11.5" fill="#8b94a9" font-weight="400" text-anchor="start">who spoke when</text>
+<circle cx="1084" cy="579" r="6" fill="#a78bfa"/>
+<text x="1100" y="583" font-size="13" fill="#fff" font-weight="600" text-anchor="start">BGE-small  ·  multilingual MiniLM</text>
+<text x="1100" y="599" font-size="11.5" fill="#8b94a9" font-weight="400" text-anchor="start">search vectors for passages and questions</text>
+<text x="1078" y="621" font-size="11.5" fill="#6f7890" font-weight="400" text-anchor="start">Qwen3-4B files are on disk but not connected to the app.</text>
+<rect x="40" y="690" width="370" height="140" rx="14" fill="#0e2a2a" stroke="#2dd4bf" stroke-width="1.8"/>
+<text x="56" y="718" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Files on D:</text>
+<text x="56" y="740" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">the original videos (D:\mccia-videos)</text>
+<text x="56" y="758" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">per-video work files: audio, transcript,</text>
+<text x="56" y="776" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">speakers, names, summary (D:\mccia-work)</text>
+<rect x="424" y="690" width="370" height="140" rx="14" fill="#0e2a2a" stroke="#2dd4bf" stroke-width="1.8"/>
+<text x="440" y="718" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Search index  (FAISS files)</text>
+<text x="440" y="740" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">vectors + passage text, times, speakers</text>
+<text x="440" y="758" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">one file pair per video</text>
+<text x="440" y="776" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">the list of videos and their status</text>
+<rect x="808" y="690" width="370" height="140" rx="14" fill="#0e2a2a" stroke="#2dd4bf" stroke-width="1.8"/>
+<text x="824" y="718" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Small local stores</text>
+<text x="824" y="740" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">jobs.db (SQLite): the processing queue</text>
+<text x="824" y="758" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">memory/*.json: the AI's chat memory</text>
+<text x="824" y="776" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start"></text>
+<text x="824" y="794" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">(old chat.db and Qdrant: not used now)</text>
+<rect x="1192" y="690" width="368" height="140" rx="14" fill="#0e2a2a" stroke="#2dd4bf" stroke-width="1.8"/>
+<text x="1208" y="718" font-size="14.5" fill="#fff" font-weight="700" text-anchor="start">Neon Postgres  (cloud)</text>
+<text x="1208" y="740" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">accounts and sign-ins · saved chats</text>
+<text x="1208" y="758" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">encrypted Google / Zoho connections</text>
+<text x="1208" y="776" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">allowed Drive folders</text>
+<text x="1208" y="794" font-size="12" fill="#b9c7c7" font-weight="400" text-anchor="start">~0.7 s per call from this PC</text>
+<path d="M100,635 L100,690" fill="none" stroke="#7aa2ff" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M330,635 L330,648 L500,648 L500,690" fill="none" stroke="#7aa2ff" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M345,635 L345,660 L880,660 L880,690" fill="none" stroke="#7aa2ff" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M450,635 L450,690" fill="none" stroke="#34d399" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M640,635 L640,672 L950,672 L950,690" fill="none" stroke="#34d399" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M670,635 L670,684 L1300,684 L1300,690" fill="none" stroke="#34d399" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M1000,635 L1000,654 L1420,654 L1420,690" fill="none" stroke="#fbbf24" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<path d="M1560,250 L1584,250 L1584,760 L1562,760" fill="none" stroke="#9fb3ff" stroke-width="1.9" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="40" y="858" font-size="11.5" fill="#6f7890" font-weight="400" text-anchor="start">Arrows below the boxes — blue: ① writes · green: ② reads and saves · yellow: ③ saves connections · light blue: MCP reads</text>
+</svg>

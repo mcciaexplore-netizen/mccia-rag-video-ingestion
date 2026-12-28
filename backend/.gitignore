@@ -1,0 +1,11 @@
+.env
+venv/
+uploads/
+__pycache__/
+work/
+models/
+vector_store/
+memory/
+jobs.db
+jobs.db-wal
+jobs.db-shm

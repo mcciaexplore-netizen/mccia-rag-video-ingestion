@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2475" height="1430" viewBox="0 0 2475 1430" font-family="Segoe UI,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#f6f8fb"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/></marker></defs>
+<text x="40" y="58" font-size="34" font-weight="800" fill="#0f172a" text-anchor="start">MCCIA Video RAG: Production Architecture with Scaling Plan</text>
+<text x="40" y="90" font-size="16" font-weight="400" fill="#64748b" text-anchor="start">Solid outline = built today.  Dashed outline = scale-out step (not built yet).  Colored tag on each box = how that part scales.</text>
+<rect x="40" y="250" width="210" height="310" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2.4" />
+<path d="M40,262 a12,12 0 0 1 12,-12 h186 a12,12 0 0 1 12,12 v26 h-210 z" fill="#2563eb" opacity=".92"/>
+<text x="145.0" y="276" font-size="16.5" font-weight="700" fill="#fff" text-anchor="middle">Clients</text>
+<text x="54" y="314" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">React web app</text>
+<text x="54" y="337" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">chat + video player</text>
+<text x="54" y="360" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start"></text>
+<text x="54" y="383" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">MCP tools</text>
+<text x="54" y="406" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">(Claude, read-only)</text>
+<rect x="54" y="506" width="90.0" height="22" rx="11" fill="#0d9488"/>
+<text x="99.0" y="522" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">HORIZONTAL</text>
+<text x="54" y="548" font-size="13" font-weight="400" fill="#475569" text-anchor="start">static files, CDN</text>
+<path d="M250,400 L310,400" fill="none" stroke="#1e293b" stroke-width="2.4"  marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="280" y="388" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">HTTPS</text>
+<rect x="310" y="250" width="180" height="310" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="8 5"/>
+<path d="M310,262 a12,12 0 0 1 12,-12 h156 a12,12 0 0 1 12,12 v26 h-180 z" fill="#2563eb" opacity=".92"/>
+<text x="400.0" y="276" font-size="16.5" font-weight="700" fill="#fff" text-anchor="middle">Load balancer</text>
+<text x="324" y="314" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">nginx or cloud LB</text>
+<text x="324" y="337" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">TLS, rate limit</text>
+<text x="324" y="360" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">health checks</text>
+<rect x="324" y="506" width="90.0" height="22" rx="11" fill="#0d9488"/>
+<text x="369.0" y="522" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">HORIZONTAL</text>
+<text x="324" y="548" font-size="13" font-weight="400" fill="#475569" text-anchor="start">add nodes</text>
+<path d="M490,400 L550,400" fill="none" stroke="#1e293b" stroke-width="2.4"  marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="520" y="388" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">request</text>
+<rect x="550" y="250" width="230" height="310" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.4" />
+<path d="M550,262 a12,12 0 0 1 12,-12 h206 a12,12 0 0 1 12,12 v26 h-230 z" fill="#7c3aed" opacity=".92"/>
+<text x="665.0" y="276" font-size="16.5" font-weight="700" fill="#fff" text-anchor="middle">Flask API  ×N</text>
+<text x="564" y="314" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">login, upload, chats</text>
+<text x="564" y="337" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">ask: search + prompt</text>
+<text x="564" y="360" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">stateless: no data</text>
+<text x="564" y="383" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">kept on the server</text>
+<rect x="564" y="506" width="90.0" height="22" rx="11" fill="#0d9488"/>
+<text x="609.0" y="522" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">HORIZONTAL</text>
+<text x="564" y="548" font-size="13" font-weight="400" fill="#475569" text-anchor="start">add copies, no code change</text>
+<path d="M780,400 L840,400" fill="none" stroke="#1e293b" stroke-width="2.4"  marker-end="url(#a)" />
+<text x="810" y="380" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">enqueue</text>
+<text x="810" y="395" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">job</text>
+<rect x="840" y="250" width="180" height="310" rx="12" fill="#fff" stroke="#d97706" stroke-width="2.4" />
+<path d="M840,262 a12,12 0 0 1 12,-12 h156 a12,12 0 0 1 12,12 v26 h-180 z" fill="#d97706" opacity=".92"/>
+<text x="930.0" y="276" font-size="16.5" font-weight="700" fill="#fff" text-anchor="middle">Job queue</text>
+<text x="854" y="314" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">video id + stage</text>
+<text x="854" y="337" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">retry, resume</text>
+<text x="854" y="360" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start"></text>
+<text x="854" y="383" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">SQLite today;</text>
+<text x="854" y="406" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">Postgres/Redis</text>
+<text x="854" y="429" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">for many machines</text>
+<rect x="854" y="506" width="52.0" height="22" rx="11" fill="#7c3aed"/>
+<text x="880.0" y="522" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">V → H</text>
+<text x="854" y="548" font-size="13" font-weight="400" fill="#475569" text-anchor="start">1 machine → many</text>
+<path d="M1020,400 L1080,400" fill="none" stroke="#1e293b" stroke-width="2.4"  marker-end="url(#a)" />
+<text x="1050" y="380" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">take</text>
+<text x="1050" y="395" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">job</text>
+<rect x="1100" y="230" width="1015" height="310" rx="14" fill="#eef2f7" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="8 5"/>
+<rect x="1090" y="240" width="1015" height="310" rx="14" fill="#eef2f7" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="8 5"/>
+<rect x="1080" y="250" width="1015" height="310" rx="14" fill="#fff" stroke="#0f766e" stroke-width="2.6"/>
+<path d="M1080,264 a14,14 0 0 1 14,-14 h987 a14,14 0 0 1 14,14 v30 h-1015 z" fill="#0f766e"/>
+<text x="1098" y="279" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Ingest worker  ×N</text>
+<text x="2081" y="279" font-size="14" font-weight="500" fill="#d1fae5" text-anchor="end">CPU only · stateless · resumes by stage</text>
+<rect x="1092" y="308" width="186" height="234" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1185.0" y="334" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">1  Audio</text>
+<rect x="1098" y="346" width="174" height="52" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="1104" y="365" font-size="13" font-weight="700" fill="#1e293b" text-anchor="start">ffmpeg</text>
+<text x="1104" y="386" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">16 kHz mono</text>
+<path d="M1280,330 h10" stroke="#0f766e" stroke-width="2.4" marker-end="url(#a)"/>
+<rect x="1292" y="308" width="186" height="234" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1385.0" y="334" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">2  Language</text>
+<rect x="1298" y="346" width="174" height="52" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="1304" y="365" font-size="13" font-weight="700" fill="#1e293b" text-anchor="start">Whisper tiny</text>
+<text x="1304" y="386" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">English / Indian</text>
+<rect x="1414" y="373" width="52" height="19" rx="9" fill="#16a34a"/>
+<text x="1440.0" y="387" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">INT8</text>
+<path d="M1480,330 h10" stroke="#0f766e" stroke-width="2.4" marker-end="url(#a)"/>
+<rect x="1492" y="308" width="186" height="234" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1585.0" y="334" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">3  Speech to text</text>
+<rect x="1498" y="346" width="174" height="52" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="1504" y="365" font-size="13" font-weight="700" fill="#1e293b" text-anchor="start">Whisper large-v3-turbo</text>
+<text x="1504" y="386" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">English, Groq</text>
+<rect x="1606" y="373" width="60" height="19" rx="9" fill="#0284c7"/>
+<text x="1636.0" y="387" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Cloud</text>
+<rect x="1498" y="406" width="174" height="52" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="1504" y="425" font-size="13" font-weight="700" fill="#1e293b" text-anchor="start">IndicConformer 600M</text>
+<text x="1504" y="446" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">Hindi / Marathi</text>
+<rect x="1614" y="433" width="52" height="19" rx="9" fill="#64748b"/>
+<text x="1640.0" y="447" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">FP32</text>
+<rect x="1498" y="466" width="174" height="52" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="1504" y="485" font-size="13" font-weight="700" fill="#1e293b" text-anchor="start">Whisper small</text>
+<text x="1504" y="506" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">fallback</text>
+<rect x="1614" y="493" width="52" height="19" rx="9" fill="#16a34a"/>
+<text x="1640.0" y="507" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">INT8</text>
+<path d="M1680,330 h10" stroke="#0f766e" stroke-width="2.4" marker-end="url(#a)"/>
+<rect x="1692" y="308" width="186" height="234" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1785.0" y="334" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">4  Speakers</text>
+<rect x="1698" y="346" width="174" height="52" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="1704" y="365" font-size="13" font-weight="700" fill="#1e293b" text-anchor="start">pyannote seg 3.0</text>
+<text x="1704" y="386" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">speaker change</text>
+<rect x="1814" y="373" width="52" height="19" rx="9" fill="#64748b"/>
+<text x="1840.0" y="387" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">FP32</text>
+<rect x="1698" y="406" width="174" height="52" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="1704" y="425" font-size="13" font-weight="700" fill="#1e293b" text-anchor="start">WeSpeaker ResNet34</text>
+<text x="1704" y="446" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">voice match</text>
+<rect x="1814" y="433" width="52" height="19" rx="9" fill="#64748b"/>
+<text x="1840.0" y="447" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">FP32</text>
+<path d="M1880,330 h10" stroke="#0f766e" stroke-width="2.4" marker-end="url(#a)"/>
+<rect x="1892" y="308" width="186" height="234" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1985.0" y="334" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">5  Chunk + embed</text>
+<rect x="1898" y="346" width="174" height="52" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="1904" y="365" font-size="13" font-weight="700" fill="#1e293b" text-anchor="start">bge-small-en-v1.5</text>
+<text x="1904" y="386" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">English</text>
+<rect x="2014" y="373" width="52" height="19" rx="9" fill="#16a34a"/>
+<text x="2040.0" y="387" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">INT8</text>
+<rect x="1898" y="406" width="174" height="52" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="1904" y="425" font-size="13" font-weight="700" fill="#1e293b" text-anchor="start">MiniLM-L12 multi</text>
+<text x="1904" y="446" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">Indian lang.</text>
+<rect x="2014" y="433" width="52" height="19" rx="9" fill="#16a34a"/>
+<text x="2040.0" y="447" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">INT8</text>
+<rect x="550" y="105" width="230" height="105" rx="12" fill="#fff" stroke="#0284c7" stroke-width="2.4" />
+<path d="M550,117 a12,12 0 0 1 12,-12 h206 a12,12 0 0 1 12,12 v26 h-230 z" fill="#0284c7" opacity=".92"/>
+<text x="665.0" y="131" font-size="16.5" font-weight="700" fill="#fff" text-anchor="middle">Gemini (answer model)</text>
+<text x="564" y="169" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">3.5 Flash-Lite</text>
+<text x="564" y="192" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">fallback: 3.1 Flash-Lite</text>
+<rect x="706" y="182" width="60" height="19" rx="9" fill="#0284c7"/>
+<text x="736.0" y="196" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Cloud</text>
+<path d="M665,250 L665,210" fill="none" stroke="#1e293b" stroke-width="2.4"  marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="840" y="232" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">question + passages ↔ answer</text>
+<rect x="1465" y="105" width="260" height="105" rx="12" fill="#fff" stroke="#0284c7" stroke-width="2.4" />
+<path d="M1465,117 a12,12 0 0 1 12,-12 h236 a12,12 0 0 1 12,12 v26 h-260 z" fill="#0284c7" opacity=".92"/>
+<text x="1595.0" y="131" font-size="16.5" font-weight="700" fill="#fff" text-anchor="middle">Groq (English speech)</text>
+<text x="1479" y="169" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">Whisper large-v3-turbo</text>
+<text x="1479" y="192" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">English audio only</text>
+<rect x="1651" y="182" width="60" height="19" rx="9" fill="#0284c7"/>
+<text x="1681.0" y="196" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Cloud</text>
+<path d="M1558,308 L1558,210" fill="none" stroke="#1e293b" stroke-width="2.4"  marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="1610" y="236" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">audio ↔ text</text>
+<rect x="2195" y="220" width="240" height="160" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2.4" />
+<path d="M2195,232 a12,12 0 0 1 12,-12 h216 a12,12 0 0 1 12,12 v26 h-240 z" fill="#0f766e" opacity=".92"/>
+<text x="2315.0" y="246" font-size="16.5" font-weight="700" fill="#fff" text-anchor="middle">Postgres + pgvector</text>
+<text x="2209" y="284" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">vectors, text, times,</text>
+<text x="2209" y="307" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">speakers, chats, jobs</text>
+<rect x="2209" y="326" width="74.8" height="22" rx="11" fill="#d97706"/>
+<text x="2246.4" y="342" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">VERTICAL</text>
+<text x="2209" y="368" font-size="13" font-weight="400" fill="#475569" text-anchor="start">bigger box, then read replicas</text>
+<rect x="2195" y="400" width="240" height="170" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="8 5"/>
+<path d="M2195,412 a12,12 0 0 1 12,-12 h216 a12,12 0 0 1 12,12 v26 h-240 z" fill="#0f766e" opacity=".92"/>
+<text x="2315.0" y="426" font-size="16.5" font-weight="700" fill="#fff" text-anchor="middle">Video + audio files</text>
+<text x="2209" y="464" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">D: drive today;</text>
+<text x="2209" y="487" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">object storage (S3-like)</text>
+<rect x="2209" y="516" width="90.0" height="22" rx="11" fill="#0d9488"/>
+<text x="2254.0" y="532" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">HORIZONTAL</text>
+<text x="2209" y="558" font-size="13" font-weight="400" fill="#475569" text-anchor="start">object storage</text>
+<path d="M2095,280 L2195,280" fill="none" stroke="#1e293b" stroke-width="2.4"  marker-end="url(#a)" />
+<text x="2155" y="256" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">vectors</text>
+<text x="2155" y="271" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">+ text</text>
+<path d="M2095,490 L2195,490" fill="none" stroke="#1e293b" stroke-width="2.4"  marker-end="url(#a)" />
+<text x="2155" y="466" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">audio</text>
+<text x="2155" y="481" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">files</text>
+<path d="M665,560 L665,625 L2460,625 L2460,300 L2435,300" fill="none" stroke="#1e293b" stroke-width="2.4"  marker-end="url(#a)" />
+<text x="1500" y="613" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">search: read vectors, text, times, speakers</text>
+<rect x="40" y="700" width="2395" height="690" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="64" y="738" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start">SCALING PLAN</text>
+<rect x="64" y="754" width="2347" height="52" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+<text x="80" y="786" font-size="16.5" font-weight="700" fill="#065f46" text-anchor="start">Verdict: scale OUT (horizontal) the workers and the API. Scale UP (vertical) the database. Today one machine is enough: go vertical first, and only add machines when the queue backs up.</text>
+<text x="64" y="840" font-size="14" font-weight="800" fill="#64748b" text-anchor="start">COMPONENT</text>
+<text x="420" y="840" font-size="14" font-weight="800" fill="#64748b" text-anchor="start">HOW</text>
+<text x="820" y="840" font-size="14" font-weight="800" fill="#64748b" text-anchor="start">WHY</text>
+<text x="1820" y="840" font-size="14" font-weight="800" fill="#64748b" text-anchor="start">ACT WHEN</text>
+<line x1="64" y1="850" x2="2411" y2="850" stroke="#cbd5e1"/>
+<text x="64" y="885" font-size="16.5" font-weight="700" fill="#1e293b" text-anchor="start">Flask API</text>
+<rect x="420" y="868" width="90.0" height="22" rx="11" fill="#0d9488"/>
+<text x="465.0" y="884" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">HORIZONTAL</text>
+<text x="420" y="910" font-size="13" font-weight="400" fill="#475569" text-anchor="start"></text>
+<text x="820" y="885" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">Stateless: it keeps no data between requests, so copies behind a load balancer all behave the same.</text>
+<text x="1820" y="885" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">Slow responses, or CPU high on the API box</text>
+<line x1="64" y1="917" x2="2411" y2="917" stroke="#e2e8f0"/>
+<text x="64" y="961" font-size="16.5" font-weight="700" fill="#1e293b" text-anchor="start">Ingest workers</text>
+<rect x="420" y="944" width="204.0" height="22" rx="11" fill="#7c3aed"/>
+<text x="522.0" y="960" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">VERTICAL, THEN HORIZONTAL</text>
+<text x="420" y="986" font-size="13" font-weight="400" fill="#475569" text-anchor="start"></text>
+<text x="820" y="961" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">Each video is independent and a job resumes by stage, so more machines process more videos at once. Speech</text>
+<text x="820" y="982" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">models are CPU-bound, so more cores per box also help.</text>
+<text x="1820" y="961" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">Videos wait in the queue for hours</text>
+<line x1="64" y1="993" x2="2411" y2="993" stroke="#e2e8f0"/>
+<text x="64" y="1037" font-size="16.5" font-weight="700" fill="#1e293b" text-anchor="start">Job queue</text>
+<rect x="420" y="1020" width="204.0" height="22" rx="11" fill="#7c3aed"/>
+<text x="522.0" y="1036" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">VERTICAL, THEN HORIZONTAL</text>
+<text x="420" y="1062" font-size="13" font-weight="400" fill="#475569" text-anchor="start"></text>
+<text x="820" y="1037" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">A SQLite file is fine for one machine. Several machines need a shared queue (Postgres or Redis).</text>
+<text x="1820" y="1037" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">Second worker machine is added</text>
+<line x1="64" y1="1069" x2="2411" y2="1069" stroke="#e2e8f0"/>
+<text x="64" y="1113" font-size="16.5" font-weight="700" fill="#1e293b" text-anchor="start">Postgres + pgvector</text>
+<rect x="420" y="1096" width="74.8" height="22" rx="11" fill="#d97706"/>
+<text x="457.4" y="1112" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">VERTICAL</text>
+<text x="420" y="1138" font-size="13" font-weight="400" fill="#475569" text-anchor="start"></text>
+<text x="820" y="1113" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">Search is memory-bound on one index, so a bigger box is the cheapest fix. Read replicas add search capacity</text>
+<text x="820" y="1134" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">later. Sharding is only for very large libraries.</text>
+<text x="1820" y="1113" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">Search slows down, or RAM is nearly full</text>
+<line x1="64" y1="1145" x2="2411" y2="1145" stroke="#e2e8f0"/>
+<text x="64" y="1189" font-size="16.5" font-weight="700" fill="#1e293b" text-anchor="start">Video + audio files</text>
+<rect x="420" y="1172" width="90.0" height="22" rx="11" fill="#0d9488"/>
+<text x="465.0" y="1188" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">HORIZONTAL</text>
+<text x="420" y="1214" font-size="13" font-weight="400" fill="#475569" text-anchor="start"></text>
+<text x="820" y="1189" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">100 GB uploads outgrow one local disk and tie jobs to one machine. Shared object storage lets any worker read</text>
+<text x="820" y="1210" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">them.</text>
+<text x="1820" y="1189" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">Disk above 70%, or workers on 2+ machines</text>
+<line x1="64" y1="1221" x2="2411" y2="1221" stroke="#e2e8f0"/>
+<text x="64" y="1265" font-size="16.5" font-weight="700" fill="#1e293b" text-anchor="start">Groq / Gemini</text>
+<rect x="420" y="1248" width="128.0" height="22" rx="11" fill="#0284c7"/>
+<text x="484.0" y="1264" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">PROVIDER SCALES</text>
+<text x="420" y="1290" font-size="13" font-weight="400" fill="#475569" text-anchor="start"></text>
+<text x="820" y="1265" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">No hardware of ours. The limit is the rate quota (429 errors), so use a paid tier. A fallback Gemini model is</text>
+<text x="820" y="1286" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">already set.</text>
+<text x="1820" y="1265" font-size="14.5" font-weight="400" fill="#334155" text-anchor="start">429 errors appear in the logs</text>
+<line x1="64" y1="1297" x2="2411" y2="1297" stroke="#e2e8f0"/>
+<text x="64" y="1368" font-size="14" font-weight="400" fill="#64748b" text-anchor="start">INT8 = quantized to 8-bit     FP32 = full precision     Cloud = hosted by provider, precision not exposed     No FP16 models in use</text>
+</svg>

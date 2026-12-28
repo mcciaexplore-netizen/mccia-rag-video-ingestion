@@ -1,0 +1,40 @@
+# secrets and keys
+.env
+*.env
+!.env.example
+.drive_key
+*.key
+*.pem
+
+# environments and builds
+venv/
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+
+# data, media and models (large or private)
+videos-folder/
+data/
+_backup/
+backend/uploads/
+backend/work/
+backend/models/
+backend/vector_store/
+backend/memory/
+backend/chat.db*
+backend/jobs.db*
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.mp3
+*.faiss
+
+# editor and OS
+.vscode/
+.idea/
+.DS_Store
+*.log
+MCCIA_Video_RAG_Pricing.pptx
